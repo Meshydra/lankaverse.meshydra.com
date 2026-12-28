@@ -112,3 +112,13 @@ if (!document.body.classList.contains('writing')) {
 for (const el of document.querySelectorAll('[data-day-one]')) {
   el.textContent = Math.max(1, Math.floor((Date.now() - Date.parse(el.dataset.dayOne + 'T00:00:00+05:30')) / 86400000) + 1);
 }
+
+// Nudges = stars on the GitHub repo. If GitHub does not answer, the button stays and the count stays hidden.
+{
+  const el = document.querySelector('[data-nudges]');
+  if (el) fetch(`https://api.github.com/repos/${el.dataset.nudges}`).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    el.firstElementChild.textContent = d.stargazers_count.toLocaleString('en-GB');
+    el.hidden = false;
+  }).catch(() => {});
+}
