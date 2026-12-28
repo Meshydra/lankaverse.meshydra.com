@@ -1,0 +1,1398 @@
+# LankaVerse: Sri Lanka's first 1:1 simulation
+
+> LankaVerse is Sri Lanka's first 1:1 simulation: a free roam driving simulation set in the real Kandy, built street by street from map data at true scale. This is the build blog and progress map, from day 1.
+
+LankaVerse is a Sri Lankan free roam simulation set in the real Kandy. The roads come from map data at 1:1, the town is rebuilt one street at a time, and this blog is where every day of the work gets written down, from day 1.
+
+- Made in Kandy, Sri Lanka. Day 1 of the build: 30 October 2026.
+- Progress map: https://lankaverse.meshydra.com/map
+- Status: in development, not playable yet, no release date.
+- Contact: lankaverse@meshydra.com, Discord: https://discord.com/channels/1262426880955514972/1282636658822348926
+
+## Questions
+
+### What is LankaVerse?
+
+LankaVerse is a Sri Lankan free roam driving simulation set in the real Kandy. The roads come from OpenStreetMap and real height data at 1:1, and the town is rebuilt street by street to match the real one.
+
+### Is LankaVerse Sri Lanka's first 1:1 simulation?
+
+Yes. LankaVerse is Sri Lanka's first 1:1 simulation: every road in Kandy and the 115.7 km A1 to Colombo comes from OpenStreetMap and real height data at true scale, and the town is rebuilt building by building to match the real one.
+
+### Is LankaVerse a Sri Lankan free roam simulation?
+
+Yes. LankaVerse is a free roam simulation set in Sri Lanka: you drive around the real Kandy, built 1:1 from map data, with no set route. The progress map shows which streets are already done.
+
+### Where is LankaVerse set?
+
+Kandy, in Sri Lanka's hill country. The work area is everything inside the Mahaweli loop: the town centre, Katugastota, Polgolla, Tennekumbura and Peradeniya. The A1 road down to Colombo (115.7 km) is mapped and comes later.
+
+### Can I play LankaVerse yet?
+
+Not yet. LankaVerse is in development and there is no release date. A build other people can play is on the roadmap after Kandy and its landmarks are done.
+
+### What engine is LankaVerse made in?
+
+Unreal Engine 5.8, with real map data turned into roads, ground and buildings.
+
+### What can you drive?
+
+The SLTB bus, with its own driving model: dual rear tyres, leaf springs, air brakes and a 6-speed gearbox. A small car is in too, for getting around town.
+
+### Who makes LankaVerse?
+
+LankaVerse is made in Kandy, Sri Lanka, in spare time. Every day of work is written up on the build blog, from day 1 (30 October 2026).
+
+### Will LankaVerse be used for self-driving cars?
+
+That is the plan. Because the roads are built 1:1 and every lane has a permanent ID, the same world can become a test track for self-driving software on Sri Lankan roads. The self-driving page explains how.
+
+### How can I help?
+
+Join the LankaVerse Discord, or email lankaverse@meshydra.com with photos of Kandy streets, local knowledge, sounds, 3D models or testing help.
+
+## Build blog, every post, oldest first
+
+# Day 1: The idea: Kandy, 1:1
+
+30 October 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-10-30-the-idea-kandy-1-1
+
+> A driving simulation in the real Sri Lanka, built 1:1 from open map data, starting with the A1 from Kandy to Colombo.
+
+It started as a bus simulator. The A1 from Kandy to Colombo is 115.7 km, and the plan is to build all of it 1:1, so you can free roam the real road the way it really is.
+
+Today was deciding how. There is nothing to drive and nothing to look at in the simulation yet.
+
+- The engine is Unreal 5.8. Cesium, which handles real-world terrain, supports it and does not support 5.9 yet.
+- Assets are free only (CC0, CC BY or open data), and every one gets credited.
+- Real data comes first. Roads, heights and buildings come from open map data, not from guessing.
+
+![Map of the A1 from Kandy to Colombo over the hills](https://lankaverse.meshydra.com/media/m-route.webp "The whole idea on one map: the A1, Kandy to Colombo, 115.7 km")
+
+> 5.9 was right there in the launcher. I took 5.8.4 anyway, because a newer engine is no use to me if the terrain plugin will not run in it.
+
+> The asset rule will cost me time. I would still rather be able to say where every tree and sign came from.
+
+---
+
+# Day 2: Map data: 115.7 km of road
+
+31 October 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-10-31-map-data-115-7-km-of-road
+
+> The road from OpenStreetMap and the ground from Copernicus height data. The route came out at 115.7 km.
+
+Today was data. The road came from OpenStreetMap, using the Geofabrik Sri Lanka extract, because the public Overpass server kept timing out on a request that size. Heights came from Copernicus 30 m data, four tiles of it.
+
+Joined into one line, Kandy to Colombo came out at **115.7 km**. That is the length the simulation has to hold, 1:1.
+
+I also pulled 49,145 building outlines from Google Open Buildings within 200 m of the road (CC BY) and 26 material sets from ambientCG (CC0). Each one is logged with its credit and licence, as [yesterday's rule](/blog/2026-10-30-the-idea-kandy-1-1) says.
+
+Still nothing in the engine to look at.
+
+![The road network around Kandy drawn over real heights](https://lankaverse.meshydra.com/media/m-network.webp "Kandy from the map data: every road, on Copernicus heights. The A1 leaves town in red")
+
+> Overpass is fine for a town. For a whole national road it gave up every time, so the country extract it is.
+
+> Thirty metres between height samples is coarse for a mountain road. Good enough to start with.
+
+---
+
+# Day 3: A driving model on a test track
+
+1 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-01-a-driving-model-on-a-test-track
+
+> An empty C++ project, then a bus that drives on a flat test track: Pacejka tyres, dual rear wheels, leaf springs, air brakes and a 6-speed gearbox.
+
+An empty C++ project this morning, and by tonight the first thing that moves: a driving model for the bus on a flat test track.
+
+- Pacejka tyres
+- dual rear wheels
+- leaf springs
+- air brakes
+- a 6-speed gearbox
+
+Ten tests on the track, and what it does:
+
+- 0 to 50 km/h in 21 s loaded, 13 s empty
+- stops from 50 km/h in 17.5 m, with ABS
+- top speed 88 km/h
+- turning circle 20.1 m
+- about 0.5 g in corners
+- hill starts on 8% and 13%, loaded, with under 5 cm of roll-back
+
+I also started the bus model itself in Blender tonight. Nothing worth showing yet.
+
+![The bus on the flat test track with the two ramps ahead](https://lankaverse.meshydra.com/media/s-tt-chase.webp "The test track: 2 km of flat ground, an 8% and a 13% ramp")
+![The bus from above on the test track](https://lankaverse.meshydra.com/media/s-tt-orbit.webp "The bus that drives the tests")
+
+> A flat track hides a lot. The real test is the hills on the [115.7 km of the A1](/blog/2026-10-31-map-data-115-7-km-of-road), and those are not in the engine yet.
+
+> The hill start is the one I cared about. A bus that rolls back on a slope would be no good on Kandy roads.
+
+---
+
+# Day 4: The bus, in Blender
+
+2 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-02-the-bus-in-blender
+
+> A red SLTB Lanka Ashok Leyland, rebuilt in Blender against 660 photos. The front took three goes.
+
+The bus itself: a red SLTB Lanka Ashok Leyland. I [started it yesterday](/blog/2026-11-01-a-driving-model-on-a-test-track) from "Sri Lanka 3D Bus model" by lk motionfx (Sketchfab, CC BY 4.0), scaled so the tyres are real size, then rebuilt it in Blender against 660 reference photos. It is 11.2 m long with a 5.64 m wheelbase. The front took three goes.
+
+- windscreen in 1.03 x 0.86 m panes, destination header above
+- the LANKA ASHOK LEYLAND block and badge, T-shaped grille
+- headlamps in recesses with rubber rings
+- wheel arches with lips, mud flaps, one scanned tyre on all six wheels
+
+None of this is in the simulation yet. These are Blender renders.
+
+![The bus on a street, rendered in Blender](https://lankaverse.meshydra.com/media/r-street.webp "On a street")
+![The bus from the front](https://lankaverse.meshydra.com/media/r-front.webp "Front")
+![The bus from low at the front](https://lankaverse.meshydra.com/media/r-frontlow.webp "Low front")
+![Close-up of a headlamp](https://lankaverse.meshydra.com/media/r-lampclose.webp "Lamp close-up")
+![Inside the bus](https://lankaverse.meshydra.com/media/r-interior.webp "Inside")
+
+> The front is what people know an SLTB bus by, so it had to be right before anything else.
+
+> The base model is CC BY, so it goes in the credits like [everything else](/blog/2026-10-30-the-idea-kandy-1-1).
+
+---
+
+# Day 5: The road is in: barriers and rails
+
+3 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-03-the-road-is-in-barriers-and-rails
+
+> The world tiles went into the engine: 186 road tiles and 751 terrain tiles. The bus could finally drive the real road.
+
+The world tiles are in the engine: 186 road tiles and 751 terrain tiles, each 1 km across. The bus from [the test track](/blog/2026-11-01-a-driving-model-on-a-test-track) can finally drive the real road. Road markings went on as well: edge lines, a dashed centre and lane lines.
+
+This is the first real look at the road with barriers, poles and town props in. The hills are bare and the buildings are white boxes, but it is a road you can drive.
+
+![The A1 with barriers and rails, chase camera](https://lankaverse.meshydra.com/media/s-rails-chase.webp "Chase camera")
+![The same stretch from the driver's seat](https://lankaverse.meshydra.com/media/s-rails-driver.webp "Driver's seat")
+
+> The import ran with the RAM full and Windows leaning on the page file. Not one tile failed, which I did not expect.
+
+> [The bus from Blender](/blog/2026-11-02-the-bus-in-blender) is not the one driving here yet.
+
+---
+
+# Day 6: Plants came in grey
+
+4 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-04-plants-came-in-grey
+
+> Trees and bushes went in and drew grey. A missing material flag, now fixed after every import.
+
+Trees and bushes went in along [the road](/blog/2026-11-03-the-road-is-in-barriers-and-rails) and drew grey. The glTF materials were missing the flag Unreal needs for instanced meshes. The materials are now copied with the flag on after every import of plants, signs or props.
+
+![Grey plants in coconut land, chase camera](https://lankaverse.meshydra.com/media/s-f-coconut-chase.webp "Coconut land, chase camera")
+![Grey plants near Kegalle, chase camera](https://lankaverse.meshydra.com/media/s-f-kegalle-chase.webp "Near Kegalle, chase camera")
+![Grey plants on the Kadugannawa pass, chase camera](https://lankaverse.meshydra.com/media/s-f-kadugannawa-chase.webp "Kadugannawa pass, chase camera")
+![Grey plants in coconut land, driver's seat](https://lankaverse.meshydra.com/media/s-f-coconut-driver.webp "Coconut land, driver's seat")
+![Grey plants near Kegalle, driver's seat](https://lankaverse.meshydra.com/media/s-f-kegalle-driver.webp "Near Kegalle, driver's seat")
+![Grey plants on the Kadugannawa pass, driver's seat](https://lankaverse.meshydra.com/media/s-f-kadugannawa-driver.webp "Kadugannawa pass, driver's seat")
+
+> Anything imported again comes in grey again. That is why the fix runs after every import and not just once.
+
+---
+
+# Day 7: Nanite off
+
+5 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-05-nanite-off
+
+> Windows went missing at SM5. Nanite is now off for the world tiles.
+
+The simulation runs at SM5, where Nanite meshes draw a cruder fallback, and on the world tiles that fallback lost every window. The white boxes from [the first drive](/blog/2026-11-03-the-road-is-in-barriers-and-rails) were plainer than they should have been. Nanite is now off for the world tiles.
+
+![World tiles with Nanite off, chase camera](https://lankaverse.meshydra.com/media/s-nonanite-chase.webp "Chase camera")
+![World tiles with Nanite off, driver's seat](https://lankaverse.meshydra.com/media/s-nonanite-driver.webp "Driver's seat")
+
+> SM5 means no Nanite and no Lumen for this simulation. This is the first time that showed up on screen.
+
+---
+
+# Day 8: Materials test
+
+6 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-06-materials-test
+
+> Road and roof materials, checked from high up and from inside the bus.
+
+Checking road and roof materials, once from high up and once from inside the bus, now that [Nanite is off](/blog/2026-11-05-nanite-off) and the tiles draw their full mesh. The road and roof textures come from the CC0 ambientCG sets I downloaded [with the map data](/blog/2026-10-31-map-data-115-7-km-of-road).
+
+![Materials test, first spot, chase camera](https://lankaverse.meshydra.com/media/s-mat92-chase.webp "Chase camera")
+![Materials test, first spot, driver's seat](https://lankaverse.meshydra.com/media/s-mat92-driver.webp "Driver's seat")
+![Materials test, second spot, chase camera](https://lankaverse.meshydra.com/media/s-mat18-chase.webp "Chase camera")
+![Materials test, second spot, driver's seat](https://lankaverse.meshydra.com/media/s-mat18-driver.webp "Driver's seat")
+
+> A road can look right from the chase camera and wrong from the driver's seat, so every check gets both.
+
+---
+
+# Day 9: Plants, again and again
+
+7 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-07-plants-again-and-again
+
+> Five more rounds on the same spots until the green looked right and not every tree was the same.
+
+The plants stopped [coming in grey](/blog/2026-11-04-plants-came-in-grey) a few days ago. Getting them to look right took longer. Today I went back to the same spots again and again: the Kadugannawa pass, near Kegalle, the coconut land, Kelaniya and a town centre. Five more rounds, a chase camera and a driver's-seat view at each, until the green looked right and not every tree was the same.
+
+Two changes stuck. Each plant now gets its own shade, so a hillside is no longer one flat colour. And nothing tall stands between a building and the road.
+
+> The pictures are in round order, round 2 to round 6, so you can watch the green settle.
+
+> Not every spot made it into every round. Rounds 5 and 6 only went back to some of the places.
+
+![Plants, round 2: Kadugannawa pass, chase camera](https://lankaverse.meshydra.com/media/s-f2-kadugannawa-chase.webp "Round 2, Kadugannawa pass, chase camera")
+![Plants, round 2: Kadugannawa pass, driver's seat](https://lankaverse.meshydra.com/media/s-f2-kadugannawa-driver.webp "Round 2, Kadugannawa pass, driver's seat")
+![Plants, round 2: near Kegalle, chase camera](https://lankaverse.meshydra.com/media/s-f2-kegalle-chase.webp "Round 2, near Kegalle, chase camera")
+![Plants, round 2: near Kegalle, driver's seat](https://lankaverse.meshydra.com/media/s-f2-kegalle-driver.webp "Round 2, near Kegalle, driver's seat")
+![Plants, round 2: coconut land, chase camera](https://lankaverse.meshydra.com/media/s-f2-coconut-chase.webp "Round 2, coconut land, chase camera")
+![Plants, round 2: coconut land, driver's seat](https://lankaverse.meshydra.com/media/s-f2-coconut-driver.webp "Round 2, coconut land, driver's seat")
+![Plants, round 3: Kadugannawa pass, chase camera](https://lankaverse.meshydra.com/media/s-f3-kadugannawa-chase.webp "Round 3, Kadugannawa pass, chase camera")
+![Plants, round 3: Kadugannawa pass, driver's seat](https://lankaverse.meshydra.com/media/s-f3-kadugannawa-driver.webp "Round 3, Kadugannawa pass, driver's seat")
+![Plants, round 3: near Kegalle, chase camera](https://lankaverse.meshydra.com/media/s-f3-kegalle-chase.webp "Round 3, near Kegalle, chase camera")
+![Plants, round 3: near Kegalle, driver's seat](https://lankaverse.meshydra.com/media/s-f3-kegalle-driver.webp "Round 3, near Kegalle, driver's seat")
+![Plants, round 3: coconut land, chase camera](https://lankaverse.meshydra.com/media/s-f3-coconut-chase.webp "Round 3, coconut land, chase camera")
+![Plants, round 3: coconut land, driver's seat](https://lankaverse.meshydra.com/media/s-f3-coconut-driver.webp "Round 3, coconut land, driver's seat")
+![Plants, round 4: Kadugannawa pass, chase camera](https://lankaverse.meshydra.com/media/s-f4-kadugannawa-chase.webp "Round 4, Kadugannawa pass, chase camera")
+![Plants, round 4: Kadugannawa pass, driver's seat](https://lankaverse.meshydra.com/media/s-f4-kadugannawa-driver.webp "Round 4, Kadugannawa pass, driver's seat")
+![Plants, round 4: near Kegalle, chase camera](https://lankaverse.meshydra.com/media/s-f4-kegalle-chase.webp "Round 4, near Kegalle, chase camera")
+![Plants, round 4: near Kegalle, driver's seat](https://lankaverse.meshydra.com/media/s-f4-kegalle-driver.webp "Round 4, near Kegalle, driver's seat")
+![Plants, round 4: coconut land, chase camera](https://lankaverse.meshydra.com/media/s-f4-coconut-chase.webp "Round 4, coconut land, chase camera")
+![Plants, round 4: coconut land, driver's seat](https://lankaverse.meshydra.com/media/s-f4-coconut-driver.webp "Round 4, coconut land, driver's seat")
+![Plants, round 5: near Kegalle, chase camera](https://lankaverse.meshydra.com/media/s-f5-kegalle-chase.webp "Round 5, near Kegalle, chase camera")
+![Plants, round 5: near Kegalle, driver's seat](https://lankaverse.meshydra.com/media/s-f5-kegalle-driver.webp "Round 5, near Kegalle, driver's seat")
+![Plants, round 6: coconut land, chase camera](https://lankaverse.meshydra.com/media/s-f6-coconut-chase.webp "Round 6, coconut land, chase camera")
+![Plants, round 6: coconut land, driver's seat](https://lankaverse.meshydra.com/media/s-f6-coconut-driver.webp "Round 6, coconut land, driver's seat")
+![Plants, round 6: Kelaniya, chase camera](https://lankaverse.meshydra.com/media/s-f6-kelaniya-chase.webp "Round 6, Kelaniya, chase camera")
+![Plants, round 6: Kelaniya, driver's seat](https://lankaverse.meshydra.com/media/s-f6-kelaniya-driver.webp "Round 6, Kelaniya, driver's seat")
+![Plants, round 6: a town centre, chase camera](https://lankaverse.meshydra.com/media/s-f6-town-chase.webp "Round 6, a town centre, chase camera")
+![Plants, round 6: a town centre, driver's seat](https://lankaverse.meshydra.com/media/s-f6-town-driver.webp "Round 6, a town centre, driver's seat")
+
+---
+
+# Day 10: The looks pass, part 1
+
+8 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-08-the-looks-pass-part-1
+
+> The roadside starts to look Sri Lankan: shop fronts, signals, bus stops, concrete poles with sagging wires. Six cameras at every spot.
+
+With [the plants settled](/blog/2026-11-07-plants-again-and-again) and the [road and roof materials](/blog/2026-11-06-materials-test) checked, I started on the roadside itself. This is where it began to look Sri Lankan: shop fronts facing the road in towns, traffic signals only where real ones are, bus stops on both sides, concrete poles with sagging wires, fences along house plots, rock faces in the road cuts.
+
+Each check spot gets six cameras: chase, driver's seat, bumper, mirror, outside and passenger. Today's spots were a road cut, Kandy, a second spot in Kandy, Getambe junction, near Kegalle and a signal junction.
+
+> Six pictures a spot makes for a long page. The driver's seat is the one I look at first, because that is where the player sits.
+
+> The signal junction only got two of its six cameras in today. The rest come tomorrow.
+
+![Looks pass check: a road cut, chase camera](https://lankaverse.meshydra.com/media/s-g-cut-chase.webp "A road cut, chase camera")
+![Looks pass check: a road cut, driver's seat](https://lankaverse.meshydra.com/media/s-g-cut-driver.webp "A road cut, driver's seat")
+![Looks pass check: a road cut, bumper camera](https://lankaverse.meshydra.com/media/s-g-cut-bumper.webp "A road cut, bumper camera")
+![Looks pass check: a road cut, passenger view](https://lankaverse.meshydra.com/media/s-g-cut-passenger.webp "A road cut, passenger view")
+![Looks pass check: a road cut, mirror camera](https://lankaverse.meshydra.com/media/s-g-cut-mirror.webp "A road cut, mirror camera")
+![Looks pass check: a road cut, outside view](https://lankaverse.meshydra.com/media/s-g-cut-orbit.webp "A road cut, outside view")
+![Looks pass check: Kandy, chase camera](https://lankaverse.meshydra.com/media/s-g-kandy-chase.webp "Kandy, chase camera")
+![Looks pass check: Kandy, driver's seat](https://lankaverse.meshydra.com/media/s-g-kandy-driver.webp "Kandy, driver's seat")
+![Looks pass check: Kandy, bumper camera](https://lankaverse.meshydra.com/media/s-g-kandy-bumper.webp "Kandy, bumper camera")
+![Looks pass check: Kandy, passenger view](https://lankaverse.meshydra.com/media/s-g-kandy-passenger.webp "Kandy, passenger view")
+![Looks pass check: Kandy, mirror camera](https://lankaverse.meshydra.com/media/s-g-kandy-mirror.webp "Kandy, mirror camera")
+![Looks pass check: Kandy, outside view](https://lankaverse.meshydra.com/media/s-g-kandy-orbit.webp "Kandy, outside view")
+![Looks pass check: Kandy, chase camera](https://lankaverse.meshydra.com/media/s-h-kandy-chase.webp "Kandy, chase camera")
+![Looks pass check: Kandy, driver's seat](https://lankaverse.meshydra.com/media/s-h-kandy-driver.webp "Kandy, driver's seat")
+![Looks pass check: Kandy, bumper camera](https://lankaverse.meshydra.com/media/s-h-kandy-bumper.webp "Kandy, bumper camera")
+![Looks pass check: Kandy, passenger view](https://lankaverse.meshydra.com/media/s-h-kandy-passenger.webp "Kandy, passenger view")
+![Looks pass check: Kandy, mirror camera](https://lankaverse.meshydra.com/media/s-h-kandy-mirror.webp "Kandy, mirror camera")
+![Looks pass check: Kandy, outside view](https://lankaverse.meshydra.com/media/s-h-kandy-orbit.webp "Kandy, outside view")
+![Looks pass check: Kandy, second spot, chase camera](https://lankaverse.meshydra.com/media/s-h-kandy2-chase.webp "Kandy, second spot, chase camera")
+![Looks pass check: Kandy, second spot, driver's seat](https://lankaverse.meshydra.com/media/s-h-kandy2-driver.webp "Kandy, second spot, driver's seat")
+![Looks pass check: Kandy, second spot, bumper camera](https://lankaverse.meshydra.com/media/s-h-kandy2-bumper.webp "Kandy, second spot, bumper camera")
+![Looks pass check: Kandy, second spot, passenger view](https://lankaverse.meshydra.com/media/s-h-kandy2-passenger.webp "Kandy, second spot, passenger view")
+![Looks pass check: Kandy, second spot, mirror camera](https://lankaverse.meshydra.com/media/s-h-kandy2-mirror.webp "Kandy, second spot, mirror camera")
+![Looks pass check: Kandy, second spot, outside view](https://lankaverse.meshydra.com/media/s-h-kandy2-orbit.webp "Kandy, second spot, outside view")
+![Looks pass check: Getambe junction, chase camera](https://lankaverse.meshydra.com/media/s-h-getambe-chase.webp "Getambe junction, chase camera")
+![Looks pass check: Getambe junction, driver's seat](https://lankaverse.meshydra.com/media/s-h-getambe-driver.webp "Getambe junction, driver's seat")
+![Looks pass check: Getambe junction, bumper camera](https://lankaverse.meshydra.com/media/s-h-getambe-bumper.webp "Getambe junction, bumper camera")
+![Looks pass check: Getambe junction, passenger view](https://lankaverse.meshydra.com/media/s-h-getambe-passenger.webp "Getambe junction, passenger view")
+![Looks pass check: Getambe junction, mirror camera](https://lankaverse.meshydra.com/media/s-h-getambe-mirror.webp "Getambe junction, mirror camera")
+![Looks pass check: Getambe junction, outside view](https://lankaverse.meshydra.com/media/s-h-getambe-orbit.webp "Getambe junction, outside view")
+![Looks pass check: near Kegalle, chase camera](https://lankaverse.meshydra.com/media/s-h-kegalle-chase.webp "Near Kegalle, chase camera")
+![Looks pass check: near Kegalle, driver's seat](https://lankaverse.meshydra.com/media/s-h-kegalle-driver.webp "Near Kegalle, driver's seat")
+![Looks pass check: near Kegalle, bumper camera](https://lankaverse.meshydra.com/media/s-h-kegalle-bumper.webp "Near Kegalle, bumper camera")
+![Looks pass check: near Kegalle, passenger view](https://lankaverse.meshydra.com/media/s-h-kegalle-passenger.webp "Near Kegalle, passenger view")
+![Looks pass check: near Kegalle, mirror camera](https://lankaverse.meshydra.com/media/s-h-kegalle-mirror.webp "Near Kegalle, mirror camera")
+![Looks pass check: near Kegalle, outside view](https://lankaverse.meshydra.com/media/s-h-kegalle-orbit.webp "Near Kegalle, outside view")
+![Looks pass check: a signal junction, chase camera](https://lankaverse.meshydra.com/media/s-h-signal-chase.webp "A signal junction, chase camera")
+![Looks pass check: a signal junction, driver's seat](https://lankaverse.meshydra.com/media/s-h-signal-driver.webp "A signal junction, driver's seat")
+
+---
+
+# Day 11: The looks pass, part 2
+
+9 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-09-the-looks-pass-part-2
+
+> More of the looks pass: the same spots along the road again, each from six cameras, with Kandy getting the most rounds.
+
+Same job as [yesterday](/blog/2026-11-08-the-looks-pass-part-1), more rounds along the road, each spot from six cameras: chase, driver's seat, bumper, mirror, outside and passenger.
+
+First the last four views of yesterday's signal junction. Then a full round at Kandy, the second Kandy spot, a road cut and the signal junction again. After that Kandy got two more rounds on its own, with the [plant shades](/blog/2026-11-07-plants-again-and-again) from two days ago still in.
+
+> Kandy gets more rounds than anywhere else. It is the start of the [115.7 km](/blog/2026-10-31-map-data-115-7-km-of-road), so it is the first thing anyone sees.
+
+> Three rounds in a day is about the limit. Past that I stop seeing the differences between them.
+
+![Looks pass check: a signal junction, bumper camera](https://lankaverse.meshydra.com/media/s-h-signal-bumper.webp "A signal junction, bumper camera")
+![Looks pass check: a signal junction, passenger view](https://lankaverse.meshydra.com/media/s-h-signal-passenger.webp "A signal junction, passenger view")
+![Looks pass check: a signal junction, mirror camera](https://lankaverse.meshydra.com/media/s-h-signal-mirror.webp "A signal junction, mirror camera")
+![Looks pass check: Kandy, chase camera](https://lankaverse.meshydra.com/media/s-i-kandy-chase.webp "Kandy, chase camera")
+![Looks pass check: Kandy, driver's seat](https://lankaverse.meshydra.com/media/s-i-kandy-driver.webp "Kandy, driver's seat")
+![Looks pass check: Kandy, bumper camera](https://lankaverse.meshydra.com/media/s-i-kandy-bumper.webp "Kandy, bumper camera")
+![Looks pass check: Kandy, passenger view](https://lankaverse.meshydra.com/media/s-i-kandy-passenger.webp "Kandy, passenger view")
+![Looks pass check: Kandy, mirror camera](https://lankaverse.meshydra.com/media/s-i-kandy-mirror.webp "Kandy, mirror camera")
+![Looks pass check: Kandy, outside view](https://lankaverse.meshydra.com/media/s-i-kandy-orbit.webp "Kandy, outside view")
+![Looks pass check: Kandy, second spot, chase camera](https://lankaverse.meshydra.com/media/s-i-kandy2-chase.webp "Kandy, second spot, chase camera")
+![Looks pass check: Kandy, second spot, driver's seat](https://lankaverse.meshydra.com/media/s-i-kandy2-driver.webp "Kandy, second spot, driver's seat")
+![Looks pass check: Kandy, second spot, bumper camera](https://lankaverse.meshydra.com/media/s-i-kandy2-bumper.webp "Kandy, second spot, bumper camera")
+![Looks pass check: Kandy, second spot, passenger view](https://lankaverse.meshydra.com/media/s-i-kandy2-passenger.webp "Kandy, second spot, passenger view")
+![Looks pass check: Kandy, second spot, mirror camera](https://lankaverse.meshydra.com/media/s-i-kandy2-mirror.webp "Kandy, second spot, mirror camera")
+![Looks pass check: Kandy, second spot, outside view](https://lankaverse.meshydra.com/media/s-i-kandy2-orbit.webp "Kandy, second spot, outside view")
+![Looks pass check: a road cut, chase camera](https://lankaverse.meshydra.com/media/s-i-cut-chase.webp "A road cut, chase camera")
+![Looks pass check: a road cut, driver's seat](https://lankaverse.meshydra.com/media/s-i-cut-driver.webp "A road cut, driver's seat")
+![Looks pass check: a road cut, bumper camera](https://lankaverse.meshydra.com/media/s-i-cut-bumper.webp "A road cut, bumper camera")
+![Looks pass check: a road cut, passenger view](https://lankaverse.meshydra.com/media/s-i-cut-passenger.webp "A road cut, passenger view")
+![Looks pass check: a road cut, mirror camera](https://lankaverse.meshydra.com/media/s-i-cut-mirror.webp "A road cut, mirror camera")
+![Looks pass check: a road cut, outside view](https://lankaverse.meshydra.com/media/s-i-cut-orbit.webp "A road cut, outside view")
+![Looks pass check: a signal junction, chase camera](https://lankaverse.meshydra.com/media/s-i-signal-chase.webp "A signal junction, chase camera")
+![Looks pass check: a signal junction, driver's seat](https://lankaverse.meshydra.com/media/s-i-signal-driver.webp "A signal junction, driver's seat")
+![Looks pass check: a signal junction, bumper camera](https://lankaverse.meshydra.com/media/s-i-signal-bumper.webp "A signal junction, bumper camera")
+![Looks pass check: a signal junction, passenger view](https://lankaverse.meshydra.com/media/s-i-signal-passenger.webp "A signal junction, passenger view")
+![Looks pass check: a signal junction, mirror camera](https://lankaverse.meshydra.com/media/s-i-signal-mirror.webp "A signal junction, mirror camera")
+![Looks pass check: a signal junction, outside view](https://lankaverse.meshydra.com/media/s-i-signal-orbit.webp "A signal junction, outside view")
+![Looks pass check: Kandy, chase camera](https://lankaverse.meshydra.com/media/s-j-kandy-chase.webp "Kandy, chase camera")
+![Looks pass check: Kandy, driver's seat](https://lankaverse.meshydra.com/media/s-j-kandy-driver.webp "Kandy, driver's seat")
+![Looks pass check: Kandy, bumper camera](https://lankaverse.meshydra.com/media/s-j-kandy-bumper.webp "Kandy, bumper camera")
+![Looks pass check: Kandy, passenger view](https://lankaverse.meshydra.com/media/s-j-kandy-passenger.webp "Kandy, passenger view")
+![Looks pass check: Kandy, mirror camera](https://lankaverse.meshydra.com/media/s-j-kandy-mirror.webp "Kandy, mirror camera")
+![Looks pass check: Kandy, outside view](https://lankaverse.meshydra.com/media/s-j-kandy-orbit.webp "Kandy, outside view")
+![Looks pass check: Kandy, chase camera](https://lankaverse.meshydra.com/media/s-k-kandy-chase.webp "Kandy, chase camera")
+![Looks pass check: Kandy, driver's seat](https://lankaverse.meshydra.com/media/s-k-kandy-driver.webp "Kandy, driver's seat")
+![Looks pass check: Kandy, bumper camera](https://lankaverse.meshydra.com/media/s-k-kandy-bumper.webp "Kandy, bumper camera")
+![Looks pass check: Kandy, passenger view](https://lankaverse.meshydra.com/media/s-k-kandy-passenger.webp "Kandy, passenger view")
+
+---
+
+# Day 12: The looks pass, part 3, and a route test
+
+10 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-10-the-looks-pass-part-3-and-a-route-test
+
+> The last round of the looks pass, then a route test from km 0 to km 109. The Colombo end still tips the bus over.
+
+The last round of the looks pass. Over three days ([part 1](/blog/2026-11-08-the-looks-pass-part-1), [part 2](/blog/2026-11-09-the-looks-pass-part-2)) this is what changed along the whole road.
+
+Nothing stands between a building and the road any more. That meant clearing 1.1 million plants from in front of 24,401 buildings. Near the road, each building now gets a shop or stall on its road side, often with a board and some clutter.
+
+Traffic lights are only where real ones are. The random ones are gone. There are 55 signals at 24 real signalised junctions, one per approach, at the stop line. The map data has none in Kandy town, so Getambe junction (km 3.4) went in by hand.
+
+The rest:
+
+- 229 bus shelters on both sides of the road, at every mapped stop, plus village halts wherever two stops were more than 1.3 km apart
+- poles in matching runs, concrete in towns and wooden in villages, with four power lines and a telephone cable sagging between them
+- every plant its own shade, from blue-green to yellow-green
+- post-and-rail fences along village house plots
+- rock faces in 4,672 road cuts
+
+Kandy town got no town treatment at first, because its centre is 800 m behind the start at the Goods Shed. Cities now count as built-up for 2 km round the centre.
+
+![Looks pass check: Kandy, mirror camera](https://lankaverse.meshydra.com/media/s-k-kandy-mirror.webp "Kandy, mirror camera")
+![Looks pass check: Kandy, outside view](https://lankaverse.meshydra.com/media/s-k-kandy-orbit.webp "Kandy, outside view")
+![Looks pass check: Kandy, chase camera](https://lankaverse.meshydra.com/media/s-m-kandy-chase.webp "Kandy, chase camera")
+![Looks pass check: Kandy, driver's seat](https://lankaverse.meshydra.com/media/s-m-kandy-driver.webp "Kandy, driver's seat")
+![Looks pass check: Kandy, bumper camera](https://lankaverse.meshydra.com/media/s-m-kandy-bumper.webp "Kandy, bumper camera")
+![Looks pass check: Kandy, passenger view](https://lankaverse.meshydra.com/media/s-m-kandy-passenger.webp "Kandy, passenger view")
+![Looks pass check: Kandy, mirror camera](https://lankaverse.meshydra.com/media/s-m-kandy-mirror.webp "Kandy, mirror camera")
+![Looks pass check: Kandy, outside view](https://lankaverse.meshydra.com/media/s-m-kandy-orbit.webp "Kandy, outside view")
+![Looks pass check: Kandy, second spot, chase camera](https://lankaverse.meshydra.com/media/s-m-kandy2-chase.webp "Kandy, second spot, chase camera")
+![Looks pass check: Kandy, second spot, driver's seat](https://lankaverse.meshydra.com/media/s-m-kandy2-driver.webp "Kandy, second spot, driver's seat")
+![Looks pass check: Kandy, second spot, bumper camera](https://lankaverse.meshydra.com/media/s-m-kandy2-bumper.webp "Kandy, second spot, bumper camera")
+![Looks pass check: Kandy, second spot, passenger view](https://lankaverse.meshydra.com/media/s-m-kandy2-passenger.webp "Kandy, second spot, passenger view")
+![Looks pass check: Kandy, second spot, mirror camera](https://lankaverse.meshydra.com/media/s-m-kandy2-mirror.webp "Kandy, second spot, mirror camera")
+![Looks pass check: Kandy, second spot, outside view](https://lankaverse.meshydra.com/media/s-m-kandy2-orbit.webp "Kandy, second spot, outside view")
+![Looks pass check: Getambe junction, chase camera](https://lankaverse.meshydra.com/media/s-m-getambe-chase.webp "Getambe junction, chase camera")
+![Looks pass check: Getambe junction, driver's seat](https://lankaverse.meshydra.com/media/s-m-getambe-driver.webp "Getambe junction, driver's seat")
+![Looks pass check: Getambe junction, bumper camera](https://lankaverse.meshydra.com/media/s-m-getambe-bumper.webp "Getambe junction, bumper camera")
+![Looks pass check: Getambe junction, passenger view](https://lankaverse.meshydra.com/media/s-m-getambe-passenger.webp "Getambe junction, passenger view")
+![Looks pass check: Getambe junction, mirror camera](https://lankaverse.meshydra.com/media/s-m-getambe-mirror.webp "Getambe junction, mirror camera")
+![Looks pass check: Getambe junction, outside view](https://lankaverse.meshydra.com/media/s-m-getambe-orbit.webp "Getambe junction, outside view")
+![Looks pass check: a road cut, chase camera](https://lankaverse.meshydra.com/media/s-m-cut-chase.webp "A road cut, chase camera")
+![Looks pass check: a road cut, driver's seat](https://lankaverse.meshydra.com/media/s-m-cut-driver.webp "A road cut, driver's seat")
+![Looks pass check: a road cut, bumper camera](https://lankaverse.meshydra.com/media/s-m-cut-bumper.webp "A road cut, bumper camera")
+![Looks pass check: a road cut, passenger view](https://lankaverse.meshydra.com/media/s-m-cut-passenger.webp "A road cut, passenger view")
+![Looks pass check: a road cut, mirror camera](https://lankaverse.meshydra.com/media/s-m-cut-mirror.webp "A road cut, mirror camera")
+![Looks pass check: a road cut, outside view](https://lankaverse.meshydra.com/media/s-m-cut-orbit.webp "A road cut, outside view")
+![Looks pass check: near Kegalle, chase camera](https://lankaverse.meshydra.com/media/s-m-kegalle-chase.webp "Near Kegalle, chase camera")
+![Looks pass check: near Kegalle, driver's seat](https://lankaverse.meshydra.com/media/s-m-kegalle-driver.webp "Near Kegalle, driver's seat")
+![Looks pass check: near Kegalle, bumper camera](https://lankaverse.meshydra.com/media/s-m-kegalle-bumper.webp "Near Kegalle, bumper camera")
+![Looks pass check: near Kegalle, passenger view](https://lankaverse.meshydra.com/media/s-m-kegalle-passenger.webp "Near Kegalle, passenger view")
+![Looks pass check: near Kegalle, mirror camera](https://lankaverse.meshydra.com/media/s-m-kegalle-mirror.webp "Near Kegalle, mirror camera")
+![Looks pass check: near Kegalle, outside view](https://lankaverse.meshydra.com/media/s-m-kegalle-orbit.webp "Near Kegalle, outside view")
+![Looks pass check: a signal junction, chase camera](https://lankaverse.meshydra.com/media/s-m-signal-chase.webp "A signal junction, chase camera")
+![Looks pass check: a signal junction, driver's seat](https://lankaverse.meshydra.com/media/s-m-signal-driver.webp "A signal junction, driver's seat")
+![Looks pass check: a signal junction, bumper camera](https://lankaverse.meshydra.com/media/s-m-signal-bumper.webp "A signal junction, bumper camera")
+![Looks pass check: a signal junction, passenger view](https://lankaverse.meshydra.com/media/s-m-signal-passenger.webp "A signal junction, passenger view")
+![Looks pass check: a signal junction, mirror camera](https://lankaverse.meshydra.com/media/s-m-signal-mirror.webp "A signal junction, mirror camera")
+![Looks pass check: a signal junction, outside view](https://lankaverse.meshydra.com/media/s-m-signal-orbit.webp "A signal junction, outside view")
+
+A route test the same afternoon drove [the bus](/blog/2026-11-02-the-bus-in-blender) from km 0 to km 109. The Colombo end still tips it over in tight city junctions.
+
+The tipping had a simple cause in the end. The bus's collision box was one flat slab, 11.2 m long and only 0.38 m off the ground, with a 3.56 m rear overhang. In tight, slow bends it caught the road and threw the bus into the air. From km 0 to about 105 the run is clean now. The Kelaniya to Pettah stretch, with its flyovers and split junctions, needs a proper junction pass rather than more patching, so it is written up as a job of its own.
+
+So the call for now: stop chasing stability and make it look good.
+
+> 0.38 m of clearance under 11.2 m of bus. Obvious once the numbers are written down, and it still took a full route test to find.
+
+> I'd rather do Kelaniya to Pettah once and properly than patch it junction by junction.
+
+---
+
+# Day 13: Flying over Kandy
+
+11 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-11-flying-over-kandy
+
+> A free camera over Kandy, the town as white blocks and flat roofs. This is where Kandy first started to matter.
+
+After [the looks pass](/blog/2026-11-10-the-looks-pass-part-3-and-a-route-test) I took a free camera up over Kandy, with the town as white blocks and flat roofs. Looking at it from up here is what made me want to do Kandy properly before anything else.
+
+The problems were easy to see. Every building is the same white box with a flat roof, trees stand in the lake, and a back lane is as wide as the main road.
+
+The hills in the distance are real, at least. They are 28 low-detail chunks of 20 km each, about 160 by 80 km of real terrain: Alagalla, Bible Rock, the Kadugannawa ridges, and out towards the Knuckles up to 2,500 m. They sit just under the detailed ground so they never poke through.
+
+Before touching the town I gathered reference: 14 pictures of Kandy from above and from the street. The Temple of the Tooth with its moat, the Old Palace and the museums, the whole lake, the clock tower and the market. They are only for looking at. Nothing from them goes into the simulation.
+
+Then the size of the job, the one the [map](/map) now tracks. Inside the Mahaweli loop there are 237 named streets, about 163 km of them, and 17,158 building outlines. Only 320 of those outlines come with a floor count or a height. Every other building is a guess until it is checked against the real street.
+
+> Trees standing in the lake is the kind of thing you never notice from the road and can't miss from above.
+
+> 320 out of 17,158. That one number decided what the next stretch of work would be.
+
+![Free camera over Kandy, run 1: view 1](https://lankaverse.meshydra.com/media/s-c1-00.webp "Run 1, view 1")
+![Free camera over Kandy, run 1: view 2](https://lankaverse.meshydra.com/media/s-c1-01.webp "Run 1, view 2")
+![Free camera over Kandy, run 1: view 3](https://lankaverse.meshydra.com/media/s-c1-02.webp "Run 1, view 3")
+![Free camera over Kandy, run 2: view 8](https://lankaverse.meshydra.com/media/s-c2-07.webp "Run 2, view 8")
+![Free camera over Kandy, run 2: view 9](https://lankaverse.meshydra.com/media/s-c2-08.webp "Run 2, view 9")
+![Free camera over Kandy, run 3: view 1](https://lankaverse.meshydra.com/media/s-c3-00.webp "Run 3, view 1")
+![Free camera over Kandy, run 3: view 2](https://lankaverse.meshydra.com/media/s-c3-01.webp "Run 3, view 2")
+![Free camera over Kandy, run 3: view 3](https://lankaverse.meshydra.com/media/s-c3-02.webp "Run 3, view 3")
+![Free camera over Kandy, run 3: view 4](https://lankaverse.meshydra.com/media/s-c3-03.webp "Run 3, view 4")
+![Free camera over Kandy, run 3: view 5](https://lankaverse.meshydra.com/media/s-c3-04.webp "Run 3, view 5")
+![Free camera over Kandy, run 3: view 6](https://lankaverse.meshydra.com/media/s-c3-05.webp "Run 3, view 6")
+![Free camera over Kandy, run 3: view 7](https://lankaverse.meshydra.com/media/s-c3-06.webp "Run 3, view 7")
+![Free camera over Kandy, run 3: view 8](https://lankaverse.meshydra.com/media/s-c3-07.webp "Run 3, view 8")
+![Free camera over Kandy, run 3: view 9](https://lankaverse.meshydra.com/media/s-c3-08.webp "Run 3, view 9")
+![Free camera over Kandy, run 3: view 10](https://lankaverse.meshydra.com/media/s-c3-09.webp "Run 3, view 10")
+
+---
+
+# Day 14: Kandy first
+
+12 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-12-kandy-first
+
+> Stop spreading thin. Kandy comes first, done properly: 237 named streets and 17,158 building outlines inside the Mahaweli loop.
+
+After a week and a half on the whole road, and [yesterday's look from above](/blog/2026-11-11-flying-over-kandy), I decided to stop spreading thin. Kandy comes first, and it gets done properly: 1:1, street by street.
+
+The work area is everything inside the Mahaweli loop: Katugastota, Polgolla, Tennekumbura, the Tea Museum line and Peradeniya. In there are 237 named streets and 17,158 building outlines from OpenStreetMap, now all in a list with a status column so I can tick them off. The [map](/map) shows the streets as they get done.
+
+The order:
+
+1. Build the streets.
+2. Put a placeholder house on every plot.
+3. Match each street to the real one, one by one.
+4. Landmarks last. The Temple of the Tooth has to be real, so it waits until the rest is right.
+
+The low-poly look is not the end goal. Sri Lankan trees and proper buildings come later.
+
+It comes from four things, and none of them is a style choice. The buildings are generated: the first pass turns 17,000 outlines into boxes with a roof and a flat window picture, which is how you get a whole city in a night. Some stand-ins are home-made and quick. Several of the free plant packs are stylised and sit next to realistic ones. And the simulation runs in the older DirectX mode, so [Nanite](/blog/2026-11-05-nanite-off) and the realistic lighting are off.
+
+For the landmarks, the plan is to model them by hand, and maybe use photogrammetry later: many overlapping photos turned into a measured model with real surfaces.
+
+The project got its name around now too: **LankaVerse**. And this blog, so there is a record of everything from [day 1](/blog/2026-10-30-the-idea-kandy-1-1).
+
+> Putting the Temple of the Tooth last was the hardest part of the plan to accept. It is the building everyone will look for first.
+
+> Stylised and realistic plant packs side by side bothers me more than the white boxes do.
+
+![The clock tower in an early Kandy run](https://lankaverse.meshydra.com/media/s-k4-00.webp "The clock tower, early Kandy run")
+![Kandy from above, early run](https://lankaverse.meshydra.com/media/s-k3-02.webp "Kandy from above, early run")
+
+---
+
+# Day 15: The Kandy city pass
+
+13 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-13-the-kandy-city-pass
+
+> Buildings got a style, a height and a proper roof. The lake has water, its wall and a walk round it.
+
+Four runs after midnight, the first full day of [Kandy first](/blog/2026-11-12-kandy-first). Buildings got a style, a height and a proper roof, the lake has water and its wall, and there is a walk round it with trees.
+
+The first Kandy pass, one thing at a time:
+
+- Windows, doors and shop fronts finally draw on the buildings. They were there before, just not showing.
+- The lake no longer has [trees growing out of the water](/blog/2026-11-11-flying-over-kandy).
+- The cloud wall, the Walakulu Bemma, runs along the temple side of the lake.
+- The clock tower is in place.
+- The town streets have street lights on both sides.
+- The lake got a paved walk against its wall all the way round, with a row of big shade trees behind it. The road round the lake follows the real one, except in front of the temple, where it is closed to traffic in real life.
+
+Then the whole area inside the loop was rebuilt in one go: the road network for every street, the terrain, 241 tiles of buildings, street props and 15.4 million plants across 825 tiles.
+
+That run also showed why everything was so slow. The import into Unreal was redoing every single tile on every run, because of a wrong check for whether a tile already existed. Each run took over two hours. Now only new or changed tiles go in, and tests run on a few tiles at a time instead of the whole map.
+
+> Over two hours a run, for one wrong check. I should have timed the import long before this.
+
+> Windows that existed all along and just weren't drawing. Not the first time that has happened on this project, after [Nanite](/blog/2026-11-05-nanite-off).
+
+![Kandy city pass, run 5: view 1](https://lankaverse.meshydra.com/media/s-k5-00.webp "Run 5, the town from above")
+![Kandy city pass, run 5: view 4](https://lankaverse.meshydra.com/media/s-k5-03.webp "Run 5, by the lake")
+![Kandy city pass, run 5: view 6](https://lankaverse.meshydra.com/media/s-k5-05.webp "Run 5, in the streets")
+
+---
+
+# Day 16: Every street, lane and footpath
+
+14 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-14-every-street-lane-and-footpath
+
+> Every road has its own width now, and everything that is not a road is in too: driveways, footpaths, steps, temple and school paths.
+
+The streets step from [the plan](/blog/2026-11-12-kandy-first) is done for the whole area. Every road has its own width now, and everything that is not a road you drive on is in too: driveways, service lanes, footpaths, steps, walk-only paths inside school and temple grounds. Pavements run along the town streets, and the town centre ground is paved instead of bare earth. The [map](/map) shows the lot.
+
+Before this, every lane in the simulation was 3.5 m wide. A back lane was as wide as the A1, plain to see [from above](/blog/2026-11-11-flying-over-kandy), and the B roads came out four lanes wide. Now each street has a road type: one lane each way unless the map says otherwise, with lanes from 3.3 m on the main roads down to 2.4 m on residential lanes. Named service lanes are in too.
+
+One bug from this step: the new pavements and path strips crossed junctions and poked onto the road. The test car tipped over at 220 m and again at km 1.38. With that fixed, a 6 km drive through town finished with zero incidents. Plants are kept off the lake, the paths and the [lake walk](/blog/2026-11-13-the-kandy-city-pass).
+
+Still not right: pavements are a fixed 1.25 m, so wide streets show a strip of bare ground between the pavement and the buildings.
+
+![The temple end of the lake](https://lankaverse.meshydra.com/media/s-d3-p6-04.webp "The temple end of the lake, with the lake walk and its trees")
+![Near the market](https://lankaverse.meshydra.com/media/s-d3-p6-05.webp "Near the market: road, pavement, paved ground")
+
+The temple is still a rough shape. That is on purpose, landmarks come last.
+
+> Fixed-width pavements were the quick way to get every street in. On wide streets that strip of bare ground is the price.
+
+> A thin path strip on a junction was enough to tip the test car over 220 m into town.
+
+---
+
+# Day 17: Matching the real street
+
+15 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-15-matching-the-real-street
+
+> Down Sri Dalada Veediya and Yatinuwara Veediya one building at a time: floors, roof, colour, shop. Then the flat-box problem.
+
+With [every street, lane and footpath](/blog/2026-11-14-every-street-lane-and-footpath) in place, I went down Sri Dalada Veediya and Yatinuwara Veediya today with street-level photos open beside the simulation. One building at a time: how many floors, what roof, what colour, what shop. The photos are only for looking at. Nothing from them goes into the simulation.
+
+Doing that by memory would fall apart after the third building, so I wrote a small tool that marks a point every 45 m along a street and lists the building facing the road on each side. Sri Dalada Veediya gives 19 points and 14 buildings. Each finding (floors, roof, style, wall colour) goes into one corrections file, and only that street's tiles get rebuilt.
+
+The first street gave 12 buildings their real floor count, roof and colour. It also showed up a mistake. Shop fronts and boards were landing on the back-lane side of some buildings, because nothing checked which wall faced the street. Now the build does.
+
+All of it goes into one progress sheet: a row per street, a column per job (road, pavements, lights, buildings checked, boards, shop rooms). Progress shows on the [map](/map).
+
+> The back-lane bug was easy to miss from above, where most of [the first city pass](/blog/2026-11-13-the-kandy-city-pass) was looked at. It only showed once I stood in the street with the photos.
+
+First result: the right buildings in the right places, with the real shop names on the boards. Queen's Hotel and Cargills went white and colonial, and the banks got their floors.
+
+![Sri Dalada Veediya after the first corrections](https://lankaverse.meshydra.com/media/s-d3-p7-01.webp "Sri Dalada Veediya: right heights and colours, still boxes")
+![Shop names on a flat wall](https://lankaverse.meshydra.com/media/s-d3-c2-01.webp "Three real shop names on one flat red wall")
+
+That second picture is the problem. One red box for what is really a row of different shops, and flat walls with pictures of windows stuck on them. It looked like the backdrop on a model railway.
+
+> Getting the numbers right made the boxes look worse, oddly. A wrong building you ignore. A right one with no depth looks fake.
+
+---
+
+# Day 18: No more flat boxes
+
+16 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-16-no-more-flat-boxes
+
+> A block is not one box. Separate shops, each with its own width, height and a front with real depth, and every board redrawn by hand.
+
+After [yesterday's flat red wall](/blog/2026-11-15-matching-the-real-street) I threw that approach out for the shopping streets. A block is not one box. It is a row of separate shops, each with its own width, height and front, and a front has depth.
+
+The reason it looked flat: each building was its map outline pushed straight up into a box, and everything on the front (windows, shutters, boards, cladding) was a flat picture stuck 3 to 20 cm off the wall. That was a shortcut to cover 17,000 buildings quickly in [the first city pass](/blog/2026-11-13-the-kandy-city-pass), and on a shopping street it shows.
+
+The new fronts work like this:
+
+- the ground floor is set back between piers, with a step up and the shutter box above
+- upper floors come forward over the pavement edge
+- windows sit inside openings, with frames and sills
+- boards are boxes on brackets that stand off the wall, and some hang out over the street
+- balconies have railings, roofs have tanks and stair rooms
+
+The first block is the bottom of Yatinuwara Veediya: Junaid's, Fabric Gallery, Jaya Fabric, Saree Kingdom and DSI on one side, Royal Jewellery Mart and the Asfas Electronics block on the other.
+
+That is 11 separate shops cut out of 5 map outlines. I judge shop widths by eye from the street photos, so they can be about a metre out either way.
+
+![The first block with real depth](https://lankaverse.meshydra.com/media/s-d3-f4-00.webp "First try: separate shops, real depth")
+![Saree Kingdom and DSI](https://lankaverse.meshydra.com/media/s-d3-f4-01.webp "Saree Kingdom with its red frame and slats, DSI with a balcony")
+
+Every board is redrawn by hand: same words, same colours, same size and place as the real one. The adverts with people on them are plain colour shapes for now. I keep a list of every board and what it still needs.
+
+> Five outlines turning into eleven shops is the part I did not expect. The map draws a block. The street is a lot of small businesses that happen to share walls.
+
+> A metre either way on shop widths will show when someone parks a bus in front of them. I will come back with better measurements.
+
+---
+
+# Day 19: Details, pavement, trees and the road
+
+17 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-17-details-pavement-trees-and-the-road
+
+> Grille gates made of real bars, black and white kerb stones, trees where they really stand, and a road that no longer drops 2 m in 12.
+
+Second round on [the same block](/blog/2026-11-16-no-more-flat-boxes). Fabric Gallery got its steel grille gate, made of actual bars. Shutters got rails and locks, boards got metal frames, and white barriers went in along the kerb. Then the small stuff: cables, meter boxes, pipes, lights under the overhang.
+
+![Close up: the grille gate and boards](https://lankaverse.meshydra.com/media/s-d3-g1-05.webp "Close up: the grille gate, boards in frames, the barrier")
+
+After that I took the street itself in three parts.
+
+The pavement first. Kerb stones one by one, painted black and white like the real ones. Paving slabs with joints, a strip of red brick, drain covers, a gutter, and dropped kerbs where the lanes come out.
+
+Then trees and street furniture, placed by hand where they really are instead of scattered: the big shade trees along Sri Dalada Veediya, electricity poles with their cables, lights, bins, a van, a vendor's stall. What I do not have yet is a three-wheeler, a motorbike, and real mara and kottamba trees. Those are on the list.
+
+> Kandy without a three-wheeler on every corner is not Kandy. It is the most obvious gap in these pictures and I know it.
+
+Then the road, which was plain wrong. The street dropped 2 metres in the space of 12, like a ramp in a car park. The heights came straight from terrain data, and terrain data among buildings is noisy. Now every street's height is smoothed along its length, across the whole town. The road was also far too bright, almost white in the sun. It is darker now.
+
+![Before: the hump in the road](https://lankaverse.meshydra.com/media/s-d3-g1-03.webp "Before: pale road, and a hump where the street should fall evenly")
+![After: an even slope](https://lankaverse.meshydra.com/media/s-d3-h2-02.webp "After: an even slope, darker asphalt")
+
+> I should have caught the ramp back when [the road first went in](/blog/2026-11-03-the-road-is-in-barriers-and-rails). On open ground the terrain data was good enough. Between buildings it is not.
+
+---
+
+# Day 20: Where the street is, and a car
+
+18 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-18-where-the-street-is-and-a-car
+
+> Twenty-one shops along Yatinuwara Veediya built with real depth, an honest list of what is still wrong, and a small car to drive the streets.
+
+Twenty-one shops along Yatinuwara Veediya are built [the new way](/blog/2026-11-16-no-more-flat-boxes) now. Edges are no longer knife sharp, steel looks like steel, painted walls look painted, and things get dirtier towards the ground.
+
+[Yesterday's road fix](/blog/2026-11-17-details-pavement-trees-and-the-road) held. This block now falls at 2 to 7% instead of a 17% ramp, and a 6 km test drive through town finished with zero incidents.
+
+![West side](https://lankaverse.meshydra.com/media/s-d3-h2-00.webp "West side: Junaid's to DSI")
+![Rocky Jewellery and COSMAC](https://lankaverse.meshydra.com/media/s-d3-h2-05.webp "Rocky Jewellery and COSMAC")
+![Gemlight Shoe Palace and M.D. Gunasena](https://lankaverse.meshydra.com/media/s-d3-h2-04.webp "Gemlight Shoe Palace and M.D. Gunasena")
+![NSB](https://lankaverse.meshydra.com/media/s-d3-h2-06.webp "NSB, with the hoarding on the roof")
+![Paivas and Mangala](https://lankaverse.meshydra.com/media/s-d3-h2-07.webp "Paivas and Mangala")
+![East side](https://lankaverse.meshydra.com/media/s-d3-h2-03.webp "East side: the Asfas Electronics block and Royal")
+![The white colonial block](https://lankaverse.meshydra.com/media/s-d3-h2-09.webp "The white colonial block")
+![From above](https://lankaverse.meshydra.com/media/s-d3-h2-08.webp "From above")
+
+What is still wrong, so nobody thinks I am hiding it:
+
+- The street is too wide between the kerbs. The building outlines I work from sit further back than the real shops.
+- Adverts are colour shapes, lettering is plain, and there is no Sinhala or Tamil on the boards yet.
+- The vans are see-through stand-ins and the trees are not Sri Lankan species.
+- Lighting has not been touched. That comes later.
+- 32 building outlines checked out of 17,152. One street out of 237.
+
+It is slow, and that is fine. The [map](/map) will fill in one street at a time.
+
+The Methodist Church is on this street too. It waits with the other landmarks.
+
+> The width of the street bothers me more than anything on that list. Every shop can be right and the street still feels like a boulevard.
+
+## A car, for now
+
+A small low-poly car, so I can drive the streets without [a 12 m bus](/blog/2026-11-02-the-bus-in-blender). The bus is parked, not gone.
+
+It is a small red hatchback, 110 triangles, with typical 1.0 litre figures, and it drove the first 600 m of the route at 60 km/h without trouble. One setting brings the bus back.
+
+![The car, test 1: chase camera](https://lankaverse.meshydra.com/media/s-car1-chase.webp "Test 1, chase camera")
+![The car, test 1: driver's seat](https://lankaverse.meshydra.com/media/s-car1-driver.webp "Test 1, driver's seat")
+![The car, test 1: bumper camera](https://lankaverse.meshydra.com/media/s-car1-bumper.webp "Test 1, bumper camera")
+![The car, test 1: passenger view](https://lankaverse.meshydra.com/media/s-car1-passenger.webp "Test 1, passenger view")
+![The car, test 1: mirror camera](https://lankaverse.meshydra.com/media/s-car1-mirror.webp "Test 1, mirror camera")
+![The car, test 1: outside view](https://lankaverse.meshydra.com/media/s-car1-orbit.webp "Test 1, outside view")
+![The car, test 2: chase camera](https://lankaverse.meshydra.com/media/s-car2-chase.webp "Test 2, chase camera")
+![The car, test 2: driver's seat](https://lankaverse.meshydra.com/media/s-car2-driver.webp "Test 2, driver's seat")
+![The car, test 2: bumper camera](https://lankaverse.meshydra.com/media/s-car2-bumper.webp "Test 2, bumper camera")
+![The car, test 2: passenger view](https://lankaverse.meshydra.com/media/s-car2-passenger.webp "Test 2, passenger view")
+![The car, test 2: mirror camera](https://lankaverse.meshydra.com/media/s-car2-mirror.webp "Test 2, mirror camera")
+![The car, test 2: outside view](https://lankaverse.meshydra.com/media/s-car2-orbit.webp "Test 2, outside view")
+
+> A 110-triangle car will not win any prizes. It only has to get me down a street to look at the shop fronts.
+
+---
+
+# Day 21: Roads that sit on the ground
+
+19 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-19-roads-that-sit-on-the-ground
+
+> Roads on the hills were floating, sometimes by more than 5 m. Both directions now share one height, with retaining walls where the ground falls away.
+
+On the hills round Kandy the roads were floating. Each direction of a road took its height from the ground under its own lane, so on a slope one side hung over the other, sometimes by more than 5 m. Side roads climbed at up to 58%.
+
+Now both directions share one height, side roads are held to a sensible slope, and wherever the ground still falls away under a road edge there is a concrete retaining wall, like on the real hill roads.
+
+A first check on the 148 km of lane in the town core showed how bad it was. At 17% of points the two directions of one road sat at different heights, the worst by 5.3 m. Road hung over the ground by up to 3.4 m on the hillsides. After the new rules the two directions match (worst under 1 m), and each of the 61 overhanging points left gets a retaining wall.
+
+![Before: road hanging off the hillside](https://lankaverse.meshydra.com/media/d4-road-before.webp "Before: the road edge hangs over the slope")
+![After: road sitting in the hillside](https://lankaverse.meshydra.com/media/d4-road-after.webp "After: the same spot, the road sitting in the ground")
+
+> Two days ago I [smoothed the town streets](/blog/2026-11-17-details-pavement-trees-and-the-road) . Out on the hills the problem was a different one: two lanes of the same road that could not agree.
+
+Then I checked every lane inside the Kandy boundary: 2,619 lanes, 465 km of lane, 220 named streets. Steep stretches went from 2,072 to 160, bumps and dips from 242 to 41, and only 2 spots of floating road are left. A handful of awkward junctions still fail, and they are on the list.
+
+All 72 Kandy tiles (roads, terrain, buildings, boards and materials) went back into the simulation in one run with no save errors.
+
+> 58% is steeper than any road a bus could climb. From [the air over Kandy](/blog/2026-11-11-flying-over-kandy) the hills looked fine, which is exactly why this hid for so long.
+
+---
+
+# Day 22: Grass, not sand
+
+20 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-20-grass-not-sand
+
+> The ground was a stretched satellite picture that read as sand. Now it is grass, worn patches and red-brown earth on the banks.
+
+The ground was the satellite picture stretched over the hills. At 12 m a pixel it read as flat sand from the driving seat. It is now a grass surface with drier and greener patches, worn spots, and red-brown earth on the steep banks. The verges use the same surface, so grass runs right up to the road edge. The asphalt went a quarter darker, with whiter lines.
+
+Each spot also keeps a little of its own tint from the satellite picture, so the hills do not all turn the same green, and there are bare patches where people and vehicles would wear it down.
+
+The first try came out lime green, so I toned it down to olive. I kept the lime-green picture next to the final one so the two can be compared.
+
+> Olive is closer than lime, but with the lighting still untouched I will look at the grass again once that is done.
+
+What still separates it from the real road:
+
+- Lighting and exposure are untouched, so the whole scene is bright and the asphalt reads mid-grey instead of dark. That is now the biggest difference.
+- The grass is a flat surface with plants scattered on it, not blades.
+- There is no dirt strip along the road edge and no white marker posts on the hill roads yet.
+- Five awkward junctions from [yesterday's road check](/blog/2026-11-19-roads-that-sit-on-the-ground) are still unfixed.
+
+![First try: lime green grass](https://lankaverse.meshydra.com/media/d4-grass-lime.webp "First try, far too lime")
+![Second try: olive grass](https://lankaverse.meshydra.com/media/d4-grass.webp "Second try, darker, with earth on the banks")
+![A hairpin on a hill road](https://lankaverse.meshydra.com/media/d4-hairpin.webp "A hairpin on Ailapperuma Mawatha")
+
+> The plants have had [their own long fight](/blog/2026-11-07-plants-again-and-again). The ground under them was the part I had never looked at properly.
+
+---
+
+# Day 23: Yatinuwara Veediya, top to bottom
+
+21 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-21-yatinuwara-veediya-top-to-bottom
+
+> Blocks 5, 6 and 7 finish Yatinuwara Veediya, both sides. And a sheet of grass that buried the town, but only from above.
+
+Back in town after [two days on roads](/blog/2026-11-19-roads-that-sit-on-the-ground) and [grass](/blog/2026-11-20-grass-not-sand). Blocks 5, 6 and 7 finished Yatinuwara Veediya along its whole length, both sides: compound walls and gates, an old colonial front with a tiled porch, a tailor's, three cream colonial buildings with the maroon painted base. The street is now done on the [map](/map), from the [first shops at the bottom](/blog/2026-11-18-where-the-street-is-and-a-car) to the top.
+
+What that means on the ground:
+
+- Block 5, King Street to the filling station. On the west side, the long white compound wall and a gate with white piers and black steel leaves, five big trees behind it. That needed a new free-standing wall part. On the east, the rough stone wall in front of the bank, then MJ, Isivara Osu, Antenna House and a jeweller under one old three-floor front, then Nimalsiri Enterprises. The filling station is a canopy stand-in for now.
+- Block 6: the blue salon block, an old cream colonial front with a tiled porch, Theekshana Linton Master Tailors, Sarvodaya and a travel agent.
+- Block 7, the top 250 m: three cream colonial buildings with the maroon painted base, which needed a new option in the building tool, and the rubble stone wall to the top of the street.
+
+One mistake caught: the four block 5 shops first went in backwards, because in a photo looking east, left is north. The street photos were also small for this stretch, so many board names are still unread.
+
+> Left is north when you look east. I know that. I still put four shops in backwards. Next time I note which way the camera faces before I write anything down.
+
+![Block 5: wall and gate](https://lankaverse.meshydra.com/media/d4-b5-gate.webp "Block 5, the white compound wall and gate")
+![Block 6: tailors and salon](https://lankaverse.meshydra.com/media/d4-b6-tailors.webp "Block 6, the tailor's and the salon block")
+![Block 7: cream colonial buildings](https://lankaverse.meshydra.com/media/d4-b7-colonial.webp "Block 7, cream colonial fronts with the maroon base")
+
+One fault showed up only from above. From any camera more than about 3 m up, a sheet of grass covered the streets and buried buildings to the first floor. The distant hills had been brought in with a setting that swaps them for a simpler version, and that simpler version rose above the town. Rebuilt without it, the streets are back.
+
+![Grass over the town](https://lankaverse.meshydra.com/media/d4-b7-fault.webp "The fault: hills drawn over the streets")
+![Town from above, fixed](https://lankaverse.meshydra.com/media/d4-b7-fixed.webp "Fixed: the town from the south-west")
+
+> From the driving seat everything looked right, so this could have shipped. Any camera above head height is now part of how I check the town.
+
+---
+
+# Day 24: Dalada Veediya and Colombo Street
+
+22 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-22-dalada-veediya-and-colombo-street
+
+> From the clock tower to Queen's Hotel, then Colombo Street and Kotugodella Veediya. Boards on the wrong shops and see-through vans, both fixed.
+
+Dalada Veediya went in next, from the clock tower to Queen's Hotel, in three blocks: the banks, the bakeries, the Bata row, Cargills with its 1844 to 1914 plaque. It is the street I [started matching a week ago](/blog/2026-11-15-matching-the-real-street), now with real shop fronts. The trees and lamp posts had been placed against the old road edge and ended up in the road once the pavement got its real width, so they all moved back onto the pavement.
+
+This time the street photos were sharp, so most of the board names are the real ones:
+
+- block 8: New Lee Medical, Smart Point, the Bank of Ceylon with its wall, Bentota Bake House and the Bata row
+- block 9: Champa Stores, The Bake House, Fashion Bug, Delight, Seylan and Sampath, People's Bank and Devon Restaurant
+- block 10: Mister Mint, Kandy Radio Engineers, Cargills and Hatton National Bank
+
+That is 47 shop units on this one street, and 113 in the town. The south side of block 8 is the open square, so there was nothing to build there but a tree.
+
+![Dalada Veediya north side](https://lankaverse.meshydra.com/media/d4-b8-north.webp "Block 8, Dalada Veediya, north side")
+![Sampath and Seylan](https://lankaverse.meshydra.com/media/d4-b9-banks.webp "Block 9, the banks in one old building")
+![Cargills](https://lankaverse.meshydra.com/media/d4-b10-cargills.webp "Block 10, Cargills, 1844 to 1914")
+![Cargills to Queen's Hotel from above](https://lankaverse.meshydra.com/media/d4-b10-aerial.webp "Block 10, down to Queen's Hotel and the lake")
+
+Then Colombo Street end to end, blocks 11 to 13, and Kotugodella Veediya, blocks 14 and 15.
+
+Two things broke on the way. The sheet that holds every [hand-drawn shop board](/blog/2026-11-16-no-more-flat-boxes) filled up and started showing the wrong boards on the wrong shops, so boards now spill onto extra sheets at full sharpness. And the parked vans and cars were see-through, which had been [on the list](/blog/2026-11-18-where-the-street-is-and-a-car) for days. Their model files marked every material as glass. Fixed.
+
+> Wrong boards on the wrong shops is a nasty bug on a street where the boards are the whole point. Nothing errored. The sheet was just full.
+
+Colombo Street brought the town to 187 shop units, and the first Kotugodella Veediya block to 316. More of the [map](/map) is filled in tonight.
+
+![Colombo Street](https://lankaverse.meshydra.com/media/d4-b11-colombo.webp "Block 11, Colombo Street")
+![Colombo Street from above](https://lankaverse.meshydra.com/media/d4-b13-aerial.webp "Block 13, Colombo Street, west half")
+![Hotel Casamara](https://lankaverse.meshydra.com/media/d4-b14-casamara.webp "Block 14, Kotugodella Veediya, Hotel Casamara")
+![See-through van](https://lankaverse.meshydra.com/media/d4-van-before.webp "Before: the see-through van")
+![Solid van](https://lankaverse.meshydra.com/media/d4-van-after.webp "After: solid again")
+
+> The see-through vans were never a modelling problem. It was how the materials were marked in the files.
+
+---
+
+# Day 25: A better way to build
+
+23 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-23-a-better-way-to-build
+
+> Survey first, then build, then check the whole town in one pass. A 20-second preview without the simulation, and the whole shop grid surveyed in about an hour.
+
+By [yesterday](/blog/2026-11-22-dalada-veediya-and-colombo-street) that was 16 blocks, about 40 minutes each, one at a time. Most of that time was not Unreal. It was reading the street photos and writing the block, one after the other.
+
+So I changed the order of work into three stages:
+
+1. Survey. Walk one stretch of street in the photos and write down every building in order: floors, colours, roof, the wording on every board, pavements, railings, trees. No building yet.
+2. Build. Turn one survey into a block of the town, in its own file, so no two blocks step on the same building. A quick check catches things standing in the road, rows sunk into the ground, and fronts facing the wrong way. A 20-second preview draws each side of the street without opening the simulation.
+3. Connect and repair. Put all the blocks together, run the simulation once for the lot, look at the captures, fix what is wrong.
+
+![Offline preview of Kumara Veediya](https://lankaverse.meshydra.com/media/d4-preview.webp "The 20-second preview: Kumara Veediya, no simulation needed")
+
+Only the last stage needs Unreal, so I can do a whole run of streets before opening the simulation once.
+
+> The preview is the part I wish I had [two days ago](/blog/2026-11-21-yatinuwara-veediya-top-to-bottom). Four shops in backwards would have shown up in twenty seconds.
+
+Surveying first turned out quicker than building as I went. By the evening there were 58 survey files, including Peradeniya Road from the clock tower out to the Botanic Gardens entrance. That is the bus route out of Kandy, done in extra detail. Building them comes next, and the [map](/map) should fill much faster.
+
+> Writing a street down before building it sounds slower. But most of my mistakes so far were reading mistakes, and now they show up on paper.
+
+---
+
+# Day 26: The town fills in: 675 shop units
+
+24 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-24-the-town-fills-in-675-shop-units
+
+> King Street, Trincomalee Street, Cross Street, Hill Street, Deva Veediya and Wadugodapitiya Veediya went in. The town went from 113 shop units to 675.
+
+The first real test of [the new way of building](/blog/2026-11-23-a-better-way-to-build). King Street, Trincomalee Street, Cross Street, Hill Street, Deva Veediya and Wadugodapitiya Veediya went in today, nine blocks in all, each taking between 14 and 28 minutes to build.
+
+The preview held up in the simulation. Nothing came out sunk, floating or facing the wrong way. What the simulation did catch was street furniture: railings on the road, street lights on the asphalt, a tree standing in front of a shop board.
+
+![Trincomalee Street](https://lankaverse.meshydra.com/media/d4-b20-street.webp "Trincomalee Street, looking north from King Street")
+![Trincomalee Street from above](https://lankaverse.meshydra.com/media/d4-b20-aerial.webp "Trincomalee Street from the east")
+![Deva Veediya](https://lankaverse.meshydra.com/media/d4-b24-deva.webp "Deva Veediya")
+
+The town went from 113 shop units to 675 today. The [map](/map) shows which streets are done.
+
+Where it stands:
+
+- The next twelve blocks are written up and checked: the north end of Trincomalee Street, Market Street and the central market, the town lanes, both ends of [Dalada Veediya](/blog/2026-11-22-dalada-veediya-and-colombo-street), the streets round the old Bogambara prison, Keppetipola Road with the bus station, and more. They are not in the simulation yet. That is tomorrow's first job.
+- Some roads are wrong in the map data. King Street is one narrow lane in the simulation and two in real life, and Trincomalee Street has too many lanes north of Hill Street. Logged, not fixed.
+- A few streets have no street photos at all (President's House Road, Pillaiyar Kovil Road, the top of Temple Road). Those stay as generated buildings for now.
+- The landmarks, the Temple of the Tooth first, still wait for the last step.
+
+> Six times the shops in one day, and the thing that broke was a street light. The buildings are the easy part now. Everything that stands between them is not.
+
+> The lane counts bother me more than they should. King Street with one lane is plainly wrong to anyone who has driven it.
+
+---
+
+# Day 27: The Temple of the Tooth, first version
+
+25 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-25-the-temple-of-the-tooth-first-version
+
+> A first model from the real map outlines, then a second version checked against 130 photos. The Temple of the Tooth is standing in the simulation.
+
+Landmarks were meant to come last. But the Temple of the Tooth is the one building nobody in Kandy will forgive you for getting wrong, so it got a first pass now.
+
+It is built in Blender, the same way as [the shops](/blog/2026-11-16-no-more-flat-boxes): real walls with real depth, no pictures stuck on boxes. The layout comes straight from the map outlines, so it lines up with the streets already in the simulation. That gives the main block, the octagon (the Pattirippuwa), the inner shrine, the moat and the Magul Maduwa. What the map does not give is height. I found no measured drawings, so the heights, roof slopes and window positions are judged by eye.
+
+The first version looked right in renders. Then I put it next to 130 photos from Wikimedia Commons, each one beside a render from the same spot, and it was wrong in several places. The biggest lesson was the roofs. The main roofs are dark grey and in two tiers, a low skirt over the ground floor and the upper floor set back under its own roof. Only the octagon roof is red, and the Magul Maduwa roof is brown. Version two fixed that.
+
+To make it sit right, the ground under the temple grounds is now a flat pad, built into the terrain tools so the next rebuild keeps it. It is the same problem as [roads sitting on the ground](/blog/2026-11-19-roads-that-sit-on-the-ground), with a temple on top.
+
+Still open: trees growing inside the temple grounds, a plaza that renders too bright, and the devales, the Royal Palace and the Ulpange, which are not built yet.
+
+![The temple in the simulation, from above](https://lankaverse.meshydra.com/media/e1-temple-game-above.webp "In the simulation, from above (version 2)")
+![The temple and its grounds in the simulation](https://lankaverse.meshydra.com/media/e1-temple-game-above2.webp "In the simulation, the grounds and the town around it")
+![The lake in front of the temple in the simulation](https://lankaverse.meshydra.com/media/e1-temple-game-lake.webp "In the simulation, from the lake")
+![Version 2 from above](https://lankaverse.meshydra.com/media/e1-temple-r-aerial.webp "Version 2 render: grey two-tier roofs, the octagon and the gilded shrine roof")
+![Version 1 front](https://lankaverse.meshydra.com/media/e1-temple-r-front.webp "Version 1 render, front, before the roof fix")
+![Version 1 octagon](https://lankaverse.meshydra.com/media/e1-temple-r-octagon.webp "Version 1 render, the octagon")
+![Version 1 courtyard](https://lankaverse.meshydra.com/media/e1-temple-r-court.webp "Version 1 render, the inner courtyard")
+![Version 1 across the lake](https://lankaverse.meshydra.com/media/e1-temple-r-lake.webp "Version 1 render, across the lake")
+
+> Version one looked fine on its own. It only fell apart once each render had a real photo beside it, taken from the same spot.
+
+> The heights are still guesses. If anyone has measured drawings of the temple, I would very much like to see them.
+
+---
+
+# Day 28: Five kovils
+
+26 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-26-five-kovils
+
+> Every Hindu kovil and devale inside the Kandy area, built the same way as the temple. The Kataragama Devalaya gate has real reference; the rest are honest guesses.
+
+After [the temple](/blog/2026-11-25-the-temple-of-the-tooth-first-version), the kovils. The map has five inside the work area, and all five are now modelled the same way as the Temple of the Tooth: footprints from the map, walls and roofs with real depth, no picture textures.
+
+- **Kataragama Devalaya**, on Kotugodella Veediya. About 19,000 faces. The street gate is the best-referenced part: a sky-blue relief panel with a yellow border and nine figures, a peacock arch over the doorway, a brown name board with yellow letters, an iron gate, and a two-tier Kandyan roof with an open pavilion of 16 carved pillars on top. The courtyard sits about 3.5 m below the pavement, so steps go down inside the gate. Behind it are the shrine rooms on a granite plinth, an open porch with four timber pillars and a painted doorway with two guardian figures.
+- **Pillaiyar Kovil**, at the city entrance on Peradeniya Road. About 22,000 faces.
+- **Sri Muthumariamman Kovil**, on its own street, plus two smaller shrines, one off Circular Road and one off Bangalawatte Road, neither with a name on the map.
+
+Only the Kataragama gate has real photos to work from. For the Tamil kovils I found no outside photos at all, so their towers, colours and heights are invented. They will be corrected when there is reference.
+
+None of the five is in the simulation yet. Unreal was busy with the [town blocks](/blog/2026-11-24-the-town-fills-in-675-shop-units) all day, and only one job can use it at a time.
+
+![Kataragama Devalaya street gate](https://lankaverse.meshydra.com/media/e2-kataragama-gate.webp "Kataragama Devalaya, the street gate (render)")
+![Kataragama Devalaya from the street](https://lankaverse.meshydra.com/media/e2-kataragama-street.webp "Kataragama Devalaya from Kotugodella Veediya (render)")
+![Kataragama Devalaya courtyard](https://lankaverse.meshydra.com/media/e2-kataragama-court.webp "Inside the gate, the courtyard (render)")
+![Kataragama Devalaya shrine](https://lankaverse.meshydra.com/media/e2-kataragama-shrine.webp "The shrine porch and painted doorway (render)")
+![Pillaiyar Kovil front](https://lankaverse.meshydra.com/media/e2-pillaiyar-front.webp "Pillaiyar Kovil, Peradeniya Road (render, tower invented)")
+![Pillaiyar Kovil from above](https://lankaverse.meshydra.com/media/e2-pillaiyar-aerial.webp "Pillaiyar Kovil from above (render)")
+![The kovil off Circular Road](https://lankaverse.meshydra.com/media/e2-south-kovil.webp "The kovil off Circular Road (render, invented)")
+
+> The sunken courtyard at Kataragama was the surprise of the day. From the street you would never guess the floor is 3.5 m down.
+
+> I don't like publishing invented towers. The captions say so, and they stay marked as invented until I have a photo to work from.
+
+---
+
+# Day 29: Bogambara and KCC
+
+27 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-27-bogambara-and-kcc
+
+> Two more Kandy landmarks: Bogambara Stadium with its track, stands and pavilion, and the Kandy City Centre mall with its glass pyramid.
+
+Two more of the buildings you would use to find your way around Kandy: Bogambara Stadium and the Kandy City Centre.
+
+**Bogambara Stadium.** About 26,000 faces. The track, the pitch, all four stands, the pavilion and the building on the west side come from the map outlines, checked against overhead pictures. The ground is the problem. The terrain data sits 1 to 4 m above the track in places, so the stadium needs its own flat pad, the same trick used [under the temple](/blog/2026-11-25-the-temple-of-the-tooth-first-version). That pad is written but not applied yet, so in the simulation the track would be half buried. It waits for the next rebuild of that tile.
+
+**KCC.** The map outline for the Kandy City Centre is older than the mall itself, so it was no use. I traced the footprint again from a satellite picture. The building has its stepped floors, the shop fronts at street level, the plaza and the green glass pyramid over the atrium. Like [the kovils](/blog/2026-11-26-five-kovils), its heights are judged, not measured.
+
+Both are built and rendered, and neither is in the simulation yet. They go in with the kovils on the next free run of Unreal, which is the bottleneck for everything at the moment. One job at a time, and the town blocks have first call.
+
+Next on the list for landmarks: the Royal Palace, the Ulpange, the Queen's Hotel front done properly, the clock tower and the market.
+
+![Bogambara from above](https://lankaverse.meshydra.com/media/e3-bogambara-aerial.webp "Bogambara Stadium from above (render)")
+![Bogambara pavilion](https://lankaverse.meshydra.com/media/e3-bogambara-pavilion.webp "The pavilion from the pitch (render)")
+![Bogambara entrance](https://lankaverse.meshydra.com/media/e3-bogambara-entrance.webp "The entrance side (render)")
+![KCC from above](https://lankaverse.meshydra.com/media/e3-kcc-aerial.webp "Kandy City Centre from above (render)")
+![KCC from Dalada Veediya](https://lankaverse.meshydra.com/media/e3-kcc-street.webp "KCC from the street (render)")
+![KCC plaza and pyramid](https://lankaverse.meshydra.com/media/e3-kcc-plaza.webp "The plaza and the glass pyramid (render)")
+
+> Map data ages. The KCC outline was drawn before the mall was built, so the old one was never going to fit.
+
+> Two landmarks and five kovils now wait for Unreal. Building them is no longer the slow part. Getting them in is.
+
+---
+
+# Day 30: Looking through the shop windows
+
+28 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-28-looking-through-the-shop-windows
+
+> Real rooms behind the glass: cafes with cake counters, banks with teller counters, shops with shelves. Dalada Veediya matched to what you actually see through each front.
+
+Until now every shop was a front with nothing behind it. Now the ones with glass, open fronts, doors or a grille have a real room behind them, up to 7 m deep. You can't walk in yet. This is what you see through the window as you drive past.
+
+There are three kinds of room:
+
+- **Cafe:** a glass cake counter, bread racks, a drinks fridge, round tables with plates, cups and sauce bottles, monobloc or bentwood chairs, a menu board, fans and a hand basin.
+- **Bank:** a teller counter with glass screens, staff desks, benches, a queue display, an ATM and a plant.
+- **Shop:** shelves of goods, or clothes rails, jewellery cases, phone cases or pharmacy shelves when the shop's name says so.
+
+Round things (cakes, buns, loaves, bottles, chair seats) are proper round models, not boxes. Shutters are ribbed painted steel in the colour seen on the street. Upper-floor windows show a room too, with a cheaper trick that fakes depth inside the glass.
+
+Then I went back to [Dalada Veediya](/blog/2026-11-22-dalada-veediya-and-colombo-street) shop by shop with street-level photos, the way [the fronts were matched](/blog/2026-11-15-matching-the-real-street), and matched what is really behind each one. People's Bank sits behind grey and white blinds. Seylan Bank has frameless glass doors, a timber slat screen and a red hand-wash cabinet outside. The Bake House has maroon dome awnings and tall lit cabinets of buns, and Delight has cake islands under glass domes.
+
+The cost is real. A cafe room is about 20,000 triangles and a bakery 22,000, and one heavy tile was too much for Unreal in one go, so big town tiles are now split into several pieces. Only 6 shops are matched this way so far. The other 470 rooms are the generic kinds.
+
+![Delight on Dalada Veediya](https://lankaverse.meshydra.com/media/e4-delight.webp "Delight, with its shop name board")
+![Hatton National Bank front](https://lankaverse.meshydra.com/media/e4-hnb-front.webp "The Hatton National Bank building and its balcony")
+![Frameless glass doors](https://lankaverse.meshydra.com/media/e4-glass-doors.webp "Frameless glass doors open onto the room behind")
+![A bank front](https://lankaverse.meshydra.com/media/e4-bank-front.webp "A bank front with its room behind the glass")
+![Black and white kerb outside Seylan Bank](https://lankaverse.meshydra.com/media/e4-seylan-kerb.webp "Outside Seylan Bank: railings and the black and white kerb")
+
+> 20,000 triangles for a room you see for a second from a passing bus. Splitting the big tiles was the price.
+
+> Six matched shops out of 476 rooms. The rest of the street will look generic until I get to it with photos.
+
+---
+
+# Day 31: Out of town: 2,022 shop units and 195 props
+
+29 November 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-11-29-out-of-town-2022-shop-units
+
+> Peradeniya Road to the Botanic Gardens, the A1 past Getambe, Katugastota Road and William Gopallawa Mawatha, 2,022 shop units in all. Plus 195 Sri Lankan props of our own, from king coconut piles to CEB poles.
+
+With the town centre standing, the work moved outwards along the main roads, street by street, using the same survey, build and check method as [in town](/blog/2026-11-23-a-better-way-to-build).
+
+- **Peradeniya Road**, from the clock tower out to the Botanic Gardens entrance, in thirteen blocks joined end to end, and **the A1 past Getambe** in two more. This is the bus route out of Kandy, so it got extra detail.
+- **Katugastota Road** and **William Gopallawa Mawatha**, each out to about 2.1 km from the town.
+- A second ring of streets: Ehelepola Kumarihami Mawatha, the lake side of Sangaraja Mawatha, Sri Pushpadana Mawatha, the station entrance and Temple Road.
+
+Out here the streets change. Katugastota Road becomes a dual carriageway with a planted median after about a kilometre, and passes under the railway arch. William Gopallawa Mawatha has no kerbs or pavements on its outer stretches, only earth verges, with houses sitting 1.5 to 3 m below the road behind an open drain. Many buildings have no outline on the map at all, so I drew them by hand from the survey and kept them clear of the lanes.
+
+One night an import got stuck. A single town tile asked Unreal for about 12.9 GB of memory and never finished. Two guards came out of that. The build now refuses any tile piece that reaches outside its own tile, and an import stops itself after 20 minutes instead of hanging.
+
+The total in the simulation is **2,022 shop units**, up from [675 a few days ago](/blog/2026-11-24-the-town-fills-in-675-shop-units). The last check looked at every capture and found nothing sunk, floating or facing the wrong way. The [map](/map) has the streets.
+
+![Peradeniya Road at 250 m](https://lankaverse.meshydra.com/media/e5-peradeniya-0250.webp "Peradeniya Road, 250 m from the clock tower")
+![Peradeniya Road at 750 m](https://lankaverse.meshydra.com/media/e5-peradeniya-0750.webp "Peradeniya Road, 750 m, at the crossing")
+![Peradeniya Road at 2 km](https://lankaverse.meshydra.com/media/e5-peradeniya-2000.webp "Peradeniya Road, 2 km out")
+![Peradeniya Road at 3 km](https://lankaverse.meshydra.com/media/e5-peradeniya-3000.webp "Peradeniya Road, 3 km out")
+![The A1 at 4 km](https://lankaverse.meshydra.com/media/e5-a1-4000.webp "The A1 past Getambe, 4 km")
+![The A1 at 5.25 km](https://lankaverse.meshydra.com/media/e5-a1-5250.webp "The A1, 5.25 km, near the edge of the work area")
+![Katugastota Road at 1 km](https://lankaverse.meshydra.com/media/e5-katugastota-1000.webp "Katugastota Road, 1 km out")
+![Katugastota Road at 1.5 km](https://lankaverse.meshydra.com/media/e5-katugastota-1500.webp "Katugastota Road, 1.5 km, dual carriageway")
+![William Gopallawa Mawatha at 250 m](https://lankaverse.meshydra.com/media/e5-gopallawa-0250.webp "William Gopallawa Mawatha, 250 m")
+![William Gopallawa Mawatha at 1.25 km](https://lankaverse.meshydra.com/media/e5-gopallawa-1250.webp "William Gopallawa Mawatha, 1.25 km")
+
+## 195 Sri Lankan props
+
+Alongside the streets, the props. The free downloaded models got the roadside started back when [the road went in](/blog/2026-11-03-the-road-is-in-barriers-and-rails), but they look generic, like anywhere in Asia. So I made my own set: **195 props, all our own**, none taken from a download. They come from a list of 70 things you see on a Kandy street, with variants, plus better lights, fences and pavements.
+
+The eight groups:
+
+- **Sri Lankan (24):** king coconut bunches and piles, a coconut stall, a three-wheel park board and shelter, brass and clay oil lamps, pirith horns, Buddhist flags on a pole and on a string, a lottery stand, rice sacks, a toddy pot and barrel, a betel stall, a roadside shrine, a donation box and a food cart.
+- **Shops (39):** monobloc chairs in four colours, plastic stools and tables, gas cylinders, crates, vegetable baskets, zinc and fabric awnings, A-frame boards, an ice cream freezer, a display fridge, counter scales and tea glasses.
+- **Roadside (32):** bollards, cones, barriers, guardrail, the bus halt sign, the elephant warning sign, a km post and a road mirror.
+- **Electricity (18):** CEB poles, a transformer, meter boxes, telecom cabinets, cable bundles and a satellite dish.
+- **Fences (18), pavements (18), residential (27) and odds and ends (19):** breeze-block and plastered walls, zinc and bamboo fences, black and white kerbs, drain covers and manholes, water tanks, clothes lines, tyres, cement bags and bricks.
+
+Boards and posters are blank faces for now, with no words on them. The colours of the street-name and bus-halt boards, the telecom cabinets and the gas cylinders still need checking against the real thing.
+
+They are registered in the simulation's decor list but not placed anywhere yet, so the world looks the same as before. Placing them along the [streets already built](/map) is the next step.
+
+![Sri Lankan group](https://lankaverse.meshydra.com/media/e6-sheet-sri-lanka.webp "The Sri Lankan group: king coconut, stalls, oil lamps, flags, toddy, shrine")
+![Shop group](https://lankaverse.meshydra.com/media/e6-sheet-shops.webp "The shop group: chairs, stools, gas, crates, awnings, fridges")
+![Roadside group](https://lankaverse.meshydra.com/media/e6-sheet-roadside.webp "Roadside: bollards, cones, barriers, signs")
+![Electricity group](https://lankaverse.meshydra.com/media/e6-sheet-electricity.webp "Electricity: CEB poles, transformer, meter boxes, cabinets")
+![Fence group](https://lankaverse.meshydra.com/media/e6-sheet-fence.webp "Walls and fences")
+![Pavement group](https://lankaverse.meshydra.com/media/e6-sheet-pavement.webp "Kerbs, pavers, drains and manholes")
+![Residential group](https://lankaverse.meshydra.com/media/e6-sheet-residential.webp "Around the house: buckets, basins, tanks, pots")
+![Odds and ends](https://lankaverse.meshydra.com/media/e6-sheet-misc.webp "Odds and ends: boxes, pallets, tyres, cement, bricks")
+
+> The 12.9 GB tile was an import that was never going to finish. The 20-minute limit should have been there from the start.
+
+> William Gopallawa Mawatha surprised me. No kerbs, houses below the road, and the usual town street rules simply do not apply.
+
+> 195 props and not one of them is in the world yet. Today is the kind of day that looks like nothing in a screenshot of the simulation.
+
+> The blank boards are the obvious gap. A Kandy street is mostly lettering, and without it these still read as anywhere.
+
+---
+
+# Day 33: Weathered roads and a Kandy sky
+
+1 December 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-12-01-weathered-roads-and-a-kandy-sky
+
+> The roads were too black and too clean. Now they are pale, sun-bleached and cracked like the real ones, the walls have rain streaks, and the sky is softer and cheaper.
+
+Looking at street photos of Kandy next to the simulation, the roads were the most obvious lie. Real Kandy asphalt is pale, sun-bleached grey, not black. Town streets mostly have no painted lines. There are black and white kerbs, like the one [outside Seylan Bank](/blog/2026-11-28-looking-through-the-shop-windows), tar-sealed cracks, and trench patches along the kerb where something was dug up and filled in.
+
+So I rebuilt the road material, the same way I have been [matching the real street](/blog/2026-11-15-matching-the-real-street) for buildings:
+
+- **Colour:** a pale grey from a new free (CC0) asphalt texture. The first try was too light, washed out in the sun and hid the zebra crossings. It settled a little darker.
+- **Wear:** tar-sealed joints, cracks and patches, kept small so they read as wear and not as white blobs.
+- **Depth:** the surface gets a cheap trick that makes cracks and patches look sunken without adding geometry, because the simulation's rendering mode can't use the expensive kind.
+
+The walls got the same treatment: dark rain and mould streaks under each floor line, like real Kandy walls after a few monsoons. Both took three rounds of tuning against before and after captures from nine cameras.
+
+Then the sky. It was too strong a blue, with volumetric clouds that are expensive to draw. It is now a cheaper fake dome with a flat deck of cumulus about 1.4 km up, roughly 45% cover, which is about right for a Kandy afternoon.
+Still to fix: square black spots on the roads. They turned out to be old repair-patch decals that look near-black on the new asphalt. Lighter, ragged patches are built and waiting for the next import. Night sky, monsoon weather and lighting are all still to come.
+
+![A Kandy street with the new road](https://lankaverse.meshydra.com/media/e7-road-street.webp "A town street with the pale, weathered asphalt")
+![Cracks and patches](https://lankaverse.meshydra.com/media/e7-road-cracks.webp "Tar-sealed cracks and patches")
+![The kerb and the road edge](https://lankaverse.meshydra.com/media/e7-road-kerb.webp "The road edge and kerb")
+![Sky before and after](https://lankaverse.meshydra.com/media/e7-sky-before-after.webp "Sky, before (left) and after (right)")
+![The new sky over town](https://lankaverse.meshydra.com/media/e7-sky-town.webp "The new sky over town")
+![Haze on the hills](https://lankaverse.meshydra.com/media/e7-sky-hills.webp "The distant hills under the new sky")
+
+> The black squares were old repair patches that did not show on dark asphalt. Making the road right is what made them wrong.
+
+> A cheaper sky that looks closer to the real one is the best kind of change right now.
+
+---
+
+# Day 34: The map so far
+
+2 December 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-12-02-the-map-so-far
+
+> Kandy as one picture: every street and building in the work area, with the streets that match the real town in green.
+
+The [progress map](/map) on this site is live and you can drag it around, but it does not travel well. So here it is as a picture.
+
+![The whole Kandy work area: the Mahaweli loop, every building, finished streets in green](https://lankaverse.meshydra.com/media/m-progress.webp "The whole work area, inside the red line. The river wraps round three sides")
+
+Everything inside the red line is in the simulation: all 236 named streets and 17,158 building outlines, on the real ground. Most of it is still placeholder boxes in the right place and the right size. Green is the part that matches the real town, street by street.
+
+![The town centre: the grid, the lake and the temple](https://lankaverse.meshydra.com/media/m-progress-town.webp "Closer in: the shop grid, the lake and the temple")
+
+26 streets are done and 41 more are being built. That is mostly the shop grid between the clock tower and the lake, and Peradeniya Road out towards the gardens, which is the [way the bus leaves town](/blog/2026-11-29-out-of-town-2022-shop-units).
+
+> A street only turns green when every building on it has been checked against the real one. Plenty of streets have most of their shops in and still show light green.
+
+The roads came first, all of them, from [the map data](/blog/2026-10-31-map-data-115-7-km-of-road) on day 2. [Every street, lane and footpath](/blog/2026-11-14-every-street-lane-and-footpath) went in on day 16. The buildings are the slow part, and the [survey-first way of working](/blog/2026-11-23-a-better-way-to-build) is what made the grid fill in.
+
+> The orange shapes are the landmarks. The [Temple of the Tooth](/blog/2026-11-25-the-temple-of-the-tooth-first-version) and the [five kovils](/blog/2026-11-26-five-kovils) have a first version in the simulation. The rest wait until the streets round them are right.
+
+---
+
+# Day 35: Real grass and the Bahirawakanda Buddha
+
+3 December 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-12-03-real-grass-and-the-bahirawakanda-buddha
+
+> The grass on the hills round Kandy is now real blades with colour patches, the Bahirawakanda Buddha has a proper close-up, and more streets are filled in.
+
+Most of what you see from a bus window in Kandy is not buildings. It is the green between them: road banks, terraces, the slopes under the houses. Until today that green was a flat painted colour with a few grass cards on top. Now it is real grass.
+
+![A road bank above Kandy covered in grass, with olive and straw patches](https://lankaverse.meshydra.com/media/m-grass-bank.webp "The same bank in the shot below, now covered in grass blades")
+
+Each clump is made from blades, with short cover grass, taller tufts, ferns and a few flowers mixed in. The colour is not one green any more. Whole patches lean olive or dry straw, the way a Kandy hillside does in the dry weeks, and the grass and the ground under it follow the same patches so they line up.
+
+![The same bank before: smooth painted green](https://lankaverse.meshydra.com/media/m-grass-bank-before.webp "Before: the steep bank was too steep for the grass and stayed painted")
+
+> The bank above was bare because it is steep, about 60 degrees. The grass now grows on anything up to about 63 degrees, so the road cuts round town are green and grassy instead of looking painted.
+
+![A bend on a hill road with grass on both sides](https://lankaverse.meshydra.com/media/m-grass-road.webp "A hill road just outside town")
+
+The other big piece of work was the Buddha statue on Bahirawakanda, the one that looks down on the whole town. From far away the first version was fine. Up close it was not, so the face, ears, hands, arms and robe have been redone, carefully, over six rounds.
+
+![The Bahirawakanda Buddha seen from the side, above Kandy](https://lankaverse.meshydra.com/media/m-bahirawakanda-close.webp "The statue on Bahirawakanda, with the town below")
+
+![The face of the Bahirawakanda Buddha](https://lankaverse.meshydra.com/media/m-bahirawakanda-face.webp "The face, calmer now, with long ears and the curls on the head")
+
+> The hands are still being worked on. In meditation the hands rest in the lap, one on the other, and from the front they still read a little like a bar. That is next.
+
+In town, nine more streets were filled in, including Katukele Lake Road, George De Silva Mawatha and seven small streets where no street photos exist. For those, the roofs come from overhead pictures: their colour, their material and roughly how many floors each house has. You can see where the work is on the [progress map](/map), and how it all started in [the map so far](/blog/2026-12-02-the-map-so-far).
+
+---
+
+# Day 47: Back after the move, and the hill lanes
+
+15 December 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-12-15-back-after-the-move-the-hill-lanes
+
+> A quiet blog for a while because I moved house last week. The work kept going: the small hill lanes round Kandy are filling in, and almost half of the town's street fronts now match the real houses.
+
+It has been quiet here since the 3rd. I moved house last week, and between boxes, internet and finding where everything went, the blog had to wait. The work itself did not stop, so this one catches up.
+
+![Queen's Hotel from above, with the lake wall in front and the old town climbing the hill behind](https://lankaverse.meshydra.com/media/m-queens-hotel-lake.webp "Queen's Hotel and the lake front, as it stands today")
+
+Most of the last twelve days went into the small lanes. Kandy is not just its main streets. Behind them, hundreds of narrow lanes wind up the hills, with houses on banks above the road or tucked below it. Those lanes are where most people in Kandy actually live, so they matter.
+
+![A winding hill lane from above, with red tile roofs and gardens on both sides](https://lankaverse.meshydra.com/media/m-hill-lane-aerial.webp "A hill lane above town")
+
+![A hairpin lane from above](https://lankaverse.meshydra.com/media/m-hairpin-aerial.webp "Hairpins like this are everywhere round Kandy")
+
+Each house along a lane is checked against real street photos: its colour, its roof, how many floors it has, how far it sits back from the road, and whether it stands above or below the lane. Where a lane has no photos at all, the houses stay as plain stand-ins for now.
+
+![Tile roofs of a hill neighbourhood from above](https://lankaverse.meshydra.com/media/m-roofs-aerial.webp "Roof colours and shapes now follow the real ones")
+
+![A lane climbing between buildings](https://lankaverse.meshydra.com/media/m-lane-climb.webp "A lane climbing between houses")
+
+![A tiled house beside a lane](https://lankaverse.meshydra.com/media/m-lane-house.webp "At road level the lanes still look plain. Kerbs and road detail come next")
+
+The numbers: of the 9,686 buildings that face a street in the Kandy area, 4,505 now match the real house, 47%. On the named streets it is 78%. Most of what is left sits on lanes that have never been photographed, so that number will climb slowly from here.
+
+Next up is the edge of town. The area you can drive is now set: the Mahaweli wraps round three sides, and the roads that leave it will be closed off the way a real road closure looks. After that come proper kerbs along the town pavements, and a dirt border round the lake walk instead of grass right up to the wall. You can follow where the work is on the [progress map](/map).
+
+---
+
+# Day 49: One road, taken to the max
+
+17 December 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-12-17-one-road-taken-to-the-max
+
+> Instead of spreading thin across all of Kandy, I picked one road and I am finishing it completely. Sri Dalada Veediya, past the Queen's Hotel and along the lake, is getting every detail a finished street has.
+
+For weeks the work was about breadth: more streets, more lanes, more houses matched to the real ones. That gets a town standing, but it does not show what LankaVerse will finally look like. So this week I changed the plan. I picked one road and I am taking it to the max.
+
+![A red three-wheeler heading down Sri Dalada Veediya, with white railings on both sides and the old corner tower ahead](https://lankaverse.meshydra.com/media/m-oneroad-three-wheeler.webp "Sri Dalada Veediya, heading towards the lake")
+
+The road is Sri Dalada Veediya, from the junction by the white arcade, past the Queen's Hotel, and out along the lake. About 300 metres. Anyone who has been to Kandy has walked it.
+
+Finishing one road means everything on it has to be right, not just the buildings. Some of what went in over the last two days:
+
+- The row opposite the hotel was rebuilt from photos: the white shop block with its cornice and frieze, the seven-arch arcade, the old cream villa behind its blue fence wall, and the gateway between them.
+- The pavement is now cracked grey slabs with a band of red pavers, cut cleanly at the kerb.
+- Road markings: lane lines, edge lines, the zebra beside the hotel porch, and the street name painted on the tar.
+- Things that stand in a street: the heritage lamps, white picket railings, yellow barriers, poles, planters and manhole lids.
+- Traffic: three-wheelers waiting nose-in at the railing gaps, a van, a cream truck with a black tarp, and motorbikes.
+
+![The gateway beside the bank: white piers, an iron gate, and the red paver band in the pavement](https://lankaverse.meshydra.com/media/m-oneroad-gateway.webp "The gateway, the picket railing and the new pavement")
+
+![The white shop block and the villa with its wooden balcony, seen from the road](https://lankaverse.meshydra.com/media/m-oneroad-white-row.webp "The row opposite the hotel")
+
+It is not done. The trees are too dark, the roof tiles are too bright, the stone steps down to the lake wall need proper stonework, and the shop doorways are still empty. There are no people on the pavement yet. Each of those is on the list, and the list gets shorter every day.
+
+Why one road first? Because once a single street looks finished, everything learned on it carries over to the next one, and the one after that. Kandy has a lot of streets. They will all get this treatment, and this is the road that sets the standard.
+
+More pictures as it comes together. You can follow where the rest of the town stands on the [progress map](/map).
+
+---
+
+# Day 54: The lake walk and the cloud wall
+
+22 December 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-12-22-the-lake-walk-and-the-cloud-wall
+
+> The one road I am finishing runs out along Kandy Lake, so this week went into the lake walk. The cloud wall was rebuilt from photos, the walk was laid out the way the real one is, and the island got its hedge, gateway and palms.
+
+Last week I said I was taking [one road to the max](/blog/2026-12-17-one-road-taken-to-the-max). That road is Sri Dalada Veediya, and its east end runs along Kandy Lake. So the last few days were all about the lake walk.
+
+![The lake walk: brick paving, a stone bench, the black fence on the left and the cloud wall running to the Queen's Bath](https://lankaverse.meshydra.com/media/m-lakewalk-bench-wall.webp "The lake walk, looking east to the Queen's Bath")
+
+The walk is now laid out in the same order as the real one. From the water inwards: the lake, the cloud wall, the brick pavement, a row of old trees in kerbed beds with benches between them, a narrow strip of soil with low plants, and then the tall black fence. I had too many trees and one fence too many. Half the trees went, and so did the extra fence.
+
+The cloud wall is the part I care most about getting right. Walakulu Bemma has stood around the lake for two centuries, and everyone who has walked there knows its shape. My first version was a guess, and it showed. I went back to photos and rebuilt it:
+
+- Each cloud is a pointed hump, one solid piece from the walk side to the lake side.
+- Every hump has four triangular openings, one high in the middle and a row of three below it. They go right through the wall, so you see water and sky through them.
+- A row of small arches and triangles runs along the foot.
+- The wall is 1.2 metres high.
+- It runs straight into the corner of the Queen's Bath and ends there on a full hump.
+
+![The cloud wall seen from the lake side, with the fence and a lamp behind it](https://lankaverse.meshydra.com/media/m-lakewalk-wall-from-water.webp "The cloud wall from the lake side")
+![The wall meeting the Queen's Bath at the east end of the walk](https://lankaverse.meshydra.com/media/m-lakewalk-queens-bath.webp "Where the wall meets the Queen's Bath")
+
+The lake edge below the wall changed too. It used to be a flat face dropping into the water. Now it is a grass and earth bank that slopes down, with a shoreline that wanders in and out and bare patches where people would walk.
+
+Out in the water, the island now has straight stone sides, a clipped hedge, its small gateway and two tall palms. The floating line that runs from the shore towards it is there as well.
+
+![The lake walk from above: the wall, the grass bank, the old trees and the Queen's Bath standing in the water](https://lankaverse.meshydra.com/media/m-lakewalk-aerial.webp "The walk, the bank and the Queen's Bath from above")
+
+It is not finished, and I would rather say where:
+
+- The wall still reads grey in the shade. The real one is white, and that is being corrected next.
+- The lake is too pale. On a real afternoon the far water is dark and the hills behind it are a hazy blue-green.
+- The two palms on the island are too thin at the top.
+- The big mango trees need better leaves at the edges of their crowns.
+- There are still no people on the benches.
+
+After the lake walk, the rest of the road gets the same attention: the shops under the hotel arcade, the old lamp posts at the kerb, flags across the pavement and the wear on the road itself.
+
+You can follow where the rest of the town stands on the [progress map](/map).
+
+---
+
+# Day 56: Shops under the arches
+
+24 December 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-12-24-shops-under-the-arches
+
+> The Queen's Hotel on Sri Dalada Veediya has its arcade now, with shops behind the arches, a proper entrance with red steps and calmer walls. The corner by the lake is a clean plaza, and the road has lost its shiny streaks.
+
+When I picked [one road to take to the max](/blog/2026-12-17-one-road-taken-to-the-max), I said the shop doorways were still empty. This round was mostly about them, along the front of the Queen's Hotel.
+
+Each picture pair below shows the same spot, first as it was and then as it is now.
+
+![The hotel arcade with plain doors and shutters behind the arches](https://lankaverse.meshydra.com/media/m-arcade-front-before.webp "Before")
+![The same arcade with shop fronts, signs and lit windows behind the arches](https://lankaverse.meshydra.com/media/m-arcade-front-after.webp "Now")
+
+Behind the arches there are now shops. Each one has its own sign and window display, and there are lamps and fans hanging from the ceiling of the walkway. The windows upstairs are a warm red-brown, and the small balconies are in.
+
+![A shop window and a brown door behind the arcade wall, mostly bare](https://lankaverse.meshydra.com/media/m-shop-windows-before.webp "Before")
+![A photo shop sign and a window with jars on a stand behind the arcade wall](https://lankaverse.meshydra.com/media/m-shop-windows-after.webp "Now")
+
+The entrance was just another arch. Now it has red steps, green doors and the hotel's name above them. The plaster is calmer too. It was so rough before that the walls looked bumpy from across the street.
+
+![An empty arch where the hotel entrance should be](https://lankaverse.meshydra.com/media/m-hotel-entrance-before.webp "Before")
+![The hotel entrance with red steps, green doors and a name board](https://lankaverse.meshydra.com/media/m-hotel-entrance-after.webp "Now")
+
+The corner by the lake was a mess of broken slabs and grass poking through. I rebuilt it as one clean plaza with a yellow and black kerb.
+
+![A broken pavement corner with loose slabs and scrub](https://lankaverse.meshydra.com/media/m-corner-plaza-before.webp "Before")
+![The same corner as a flat paved plaza with a yellow and black kerb](https://lankaverse.meshydra.com/media/m-corner-plaza-after.webp "Now")
+
+The road had bright streaks running along it, as if it had been polished. Those are gone, and it reads like ordinary worn tar.
+
+![The lake junction with shiny streaks across the road](https://lankaverse.meshydra.com/media/m-lake-junction-before.webp "Before")
+![The lake junction with a matt road surface and the plaza beside it](https://lankaverse.meshydra.com/media/m-lake-junction-after.webp "Now")
+
+There is still plenty wrong, and I would rather say where:
+
+- There is a pit at one kerb, by the hotel corner, where the pavement does not meet the road.
+- Thin black gaps still show in the tar in places.
+- The shop windows glow too brightly for daytime.
+- Some of the trees are too lime green.
+- The new plaza is too clean. It needs stains, cracks and the odd bit of litter.
+
+![A three-wheeler parked over a gap between the kerb and the road](https://lankaverse.meshydra.com/media/m-kerb-pit.webp "The pit at the kerb. This one is high on the list")
+
+Next, the lake road and the temple come down by about 2 metres, so that they sit the way they do in photos. The walk along the lake gets narrower, and after that I go back to [the lake walk and the cloud wall](/blog/2026-12-22-the-lake-walk-and-the-cloud-wall) to work on the island.
+
+This is how Sri Lanka's first 1:1 simulation gets built here, one road at a time. You can follow where the rest of the town stands on the [progress map](/map).
+
+---
+
+# Day 57: Down to the water
+
+25 December 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-12-25-down-to-the-water
+
+> The lake road and the Temple of the Tooth have come down and now sit about a metre over the water, as they do in photos. A grass bank has replaced a grey wall, the forecourt paving has joints, and the north pavement follows the slope.
+
+At the end of [the post about the shops under the arches](/blog/2026-12-24-shops-under-the-arches), I said the lake road and the temple would come down next. That is done. In photos they sit only a little above the lake, and mine stood too high. Both are now about a metre over the water.
+
+Each picture pair below shows the same spot, first as it was and then as it is now.
+
+There was a plain grey wall holding the ground up beside the temple. With the ground lower it could go, and a grass bank runs down to the water instead.
+
+![The lake beside the temple with a plain grey retaining wall above the water](https://lankaverse.meshydra.com/media/m-grass-bank-temple-before.webp "Before")
+![The same spot with a grass bank running down to the water below the white wall](https://lankaverse.meshydra.com/media/m-grass-bank-temple-after.webp "Now")
+
+The forecourt was one smooth sheet. It has paving with joints now, and steps at the far side where the levels change.
+
+![A wide, smooth and blank forecourt beside the temple walls](https://lankaverse.meshydra.com/media/m-forecourt-paving-before.webp "Before")
+![The same forecourt laid with square paving and a flight of steps at the far end](https://lankaverse.meshydra.com/media/m-forecourt-paving-after.webp "Now")
+
+Moving the ground left the north pavement in folds. It now follows the slope of the road.
+
+![A road under trees with a pavement on the left that ripples and folds](https://lankaverse.meshydra.com/media/m-north-pavement-before.webp "Before")
+![The same road with a flat pavement that follows the slope](https://lankaverse.meshydra.com/media/m-north-pavement-after.webp "Now")
+
+There is still plenty wrong:
+
+- The paving is torn at the foot of the hotel.
+- There is a hole at the stone steps.
+- At the top of the forecourt steps, the paving runs over the last step.
+- A few loose pieces sit at the end of the lake walk, by the Queen's Bath.
+- The corner behind the temple does not match the real one and has to be rebuilt.
+
+Next are those ground faults and that corner. Sri Lanka's first 1:1 simulation grows one road at a time. You can follow where the rest of the town stands on the [progress map](/map).
+
+---
+
+# Day 60: Small repairs on the lake road
+
+28 December 2026 · LankaVerse · https://lankaverse.meshydra.com/blog/2026-12-28-small-repairs-on-the-lake-road
+
+> A day of small repairs on Sri Dalada Veediya and the square behind the temple. Shop walls that glowed white are a soft cream again, the stone steps by the lake are closed up, and the square's paving meets the road without a gap.
+
+In [the last post](/blog/2026-12-25-down-to-the-water) the lake road and the temple came down to the water, and I listed what was still wrong. This post is about that list. Nothing new was built. A lot of small things were put right.
+
+The shops were the easiest to see. Their back walls were lit so strongly that every shop looked like a white box from across the street. The walls are now a soft cream and the strip lights are the brightest thing in the room, as they should be.
+
+![A restaurant front where the wall inside glows plain white](https://lankaverse.meshydra.com/media/m-shop-wall-before.webp "Before")
+![The same restaurant front with a soft cream wall and bright strip lights](https://lankaverse.meshydra.com/media/m-shop-wall-after.webp "Now")
+
+At the stone steps by the lake there was open ground and a broken edge where the steps met the road. Both are closed.
+
+![Stone steps beside a road crossing, with the white cloud wall and the lake behind](https://lankaverse.meshydra.com/media/m-stone-steps-28dec.webp "The stone steps now")
+
+Behind the temple, the square's paving used to stop short of the road and leave a dark gap along most of its length. The gap has gone from 63 metres to 5, and a border row now runs where the two kinds of paving meet.
+
+![Paving leading to the Queen's Bath pavilion on the lake, with the temple wall behind](https://lankaverse.meshydra.com/media/m-queens-bath-28dec.webp "Toward the Queen's Bath")
+
+There is still plenty wrong:
+
+- Two short cracks and one hole are left in the square.
+- The sides of the square are plain tall walls where there should be steps.
+- Tall wild grass grows where a small garden belongs.
+- The road is cracked and folded at the barriers.
+- The Queen's Hotel floor sits too low, so the street paving comes up through its arcade.
+
+Next is the lake walk, which is narrower than the real one. Sri Lanka's first 1:1 simulation grows one road at a time. You can follow where the rest of the town stands on the [progress map](/map).

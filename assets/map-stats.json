@@ -1,0 +1,16 @@
+{
+ "streets": {
+  "done": 116,
+  "wip": 98,
+  "total": 236
+ },
+ "buildings": {
+  "done": 1935,
+  "wip": 2706,
+  "other": 12496
+ },
+ "buildingsTotal": 17137,
+ "roadsBuilt": 236,
+ "shopsBuilt": 1095,
+ "updated": "17 Dec"
+}

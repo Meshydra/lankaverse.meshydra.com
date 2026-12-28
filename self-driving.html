@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-driving in Sri Lanka · LankaVerse, Sri Lanka&#39;s first 1:1 simulation</title>
+<meta name="description" content="How self-driving cars learn, how Tesla, Waymo and others do it, and how LankaVerse, Sri Lanka&#39;s first 1:1 simulation, can become a test track for self-driving software on Sri Lankan roads. LankaVerse is Sri Lanka&#39;s first 1:1 simulation, set in the real Kandy.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="LankaVerse">
+<meta name="keywords" content="Sri Lanka&#39;s first 1:1 simulation, 1:1 Sri Lanka, Sri Lankan free roam simulation, Sri Lanka open world simulation, Kandy driving simulation, Sri Lanka bus simulator, Sri Lanka simulation, Kandy 1:1, self-driving Sri Lanka, LankaVerse">
+<link rel="canonical" href="https://lankaverse.meshydra.com/self-driving">
+<meta property="og:type" content="website"><meta property="og:site_name" content="LankaVerse"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Self-driving in Sri Lanka"><meta property="og:description" content="How self-driving cars learn, how Tesla, Waymo and others do it, and how LankaVerse, Sri Lanka&#39;s first 1:1 simulation, can become a test track for self-driving software on Sri Lankan roads. LankaVerse is Sri Lanka&#39;s first 1:1 simulation, set in the real Kandy.">
+<meta property="og:url" content="https://lankaverse.meshydra.com/self-driving"><meta property="og:image" content="https://lankaverse.meshydra.com/assets/og.jpg?v=29748c25"><meta property="og:image:alt" content="The same corner of Sri Dalada Veediya in the simulation on 16 December and on 25 December">
+
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Self-driving in Sri Lanka"><meta name="twitter:description" content="How self-driving cars learn, how Tesla, Waymo and others do it, and how LankaVerse, Sri Lanka&#39;s first 1:1 simulation, can become a test track for self-driving software on Sri Lankan roads. LankaVerse is Sri Lanka&#39;s first 1:1 simulation, set in the real Kandy."><meta name="twitter:image" content="https://lankaverse.meshydra.com/assets/og.jpg?v=29748c25">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LankaVerse","item":"https://lankaverse.meshydra.com/"},{"@type":"ListItem","position":2,"name":"Self-driving","item":"https://lankaverse.meshydra.com/self-driving"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a simulation be used to train a self-driving car?","acceptedAnswer":{"@type":"Answer","text":"Yes. Self-driving teams already train and test in simulators, because the simulator knows the right answer for every frame: where each lane is, what every pixel shows, how far away everything is. Getting those answers from real camera footage means labelling it by hand. CARLA, the best known open simulator, is built on Unreal Engine, the same engine LankaVerse uses."}},{"@type":"Question","name":"How does Tesla train its self-driving software?","acceptedAnswer":{"@type":"Answer","text":"Tesla uses cameras only and trains neural networks on video clips collected from its customer cars, then uses simulation for situations that are rare or dangerous to record. Other companies, such as Waymo, add lidar and radar and drive very large numbers of simulated miles before a change reaches the road."}},{"@type":"Question","name":"Why does Sri Lanka need its own driving data?","acceptedAnswer":{"@type":"Answer","text":"Most public driving datasets come from the United States, Europe and China. Sri Lankan roads are different: traffic keeps left, three-wheelers and buses cut in and stop anywhere, town lanes are often unmarked, hill roads have hairpins, and dogs, cattle and people share the road edge. A system that has never seen that will not handle it well."}},{"@type":"Question","name":"Is LankaVerse a self-driving car company?","acceptedAnswer":{"@type":"Answer","text":"No. LankaVerse is a simulation first. Because its roads are built 1:1 from real map data, every lane already has a permanent ID, which is the starting point for using the same world as a test track for driving software. That work is planned, not finished."}}]}</script>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.svg?v=009b2042" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch.png?v=70b543b6">
+
+<link rel="alternate" type="application/rss+xml" title="LankaVerse devlog" href="/feed.xml">
+<link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fc5f2c2b">
+<script src="/assets/ga.js?v=5a48d783"></script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W7XHGGLP"></script>
+</head>
+<body class="drive">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <nav class="top-l" aria-label="Main">
+      <a href="/blog">Blog</a>
+      <a href="/map">Map</a>
+      <a href="/#roadmap" class="hide-s">Roadmap</a>
+    </nav>
+    <a class="brand" href="/" aria-label="LankaVerse home"><img class="mark mark-c" src="/assets/logo.svg?v=009b2042" alt="" width="34" height="34"><img class="mark mark-w" src="/assets/logo-white.svg?v=563f45f3" alt="" width="34" height="34"><span>LankaVerse</span></a>
+    <nav class="top-r" aria-label="More">
+      <a href="/self-driving" class="nw" aria-current="page">Self-driving</a>
+      <a href="/#help" class="hide-s">Help</a>
+      
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="ds-hero">
+  <div class="wrap ds-hero-in">
+    <p class="kicker">Self-driving · The plan</p>
+    <h1>Teaching cars to drive in Sri Lanka</h1>
+    <p class="lede">The roads in LankaVerse are built 1:1 from real map data. That makes it more than a drive round town: it can become a test track for self-driving software, set on Sri Lankan roads, with Sri Lankan traffic.</p>
+  </div>
+  <div class="ds-scene-wrap">
+<svg class="ds-scene" viewBox="0 0 1200 520" role="img" aria-labelledby="ds-t">
+  <title id="ds-t">A Kandy street seen from above. A red bus drives on the left of the road with a scan sweeping ahead of it, a three-wheeler overtakes and cuts in front, cars come the other way, a dog waits at the kerb, and each one gets a box around it.</title>
+  <defs><linearGradient id="ds-g" x1="1" x2="0"><stop offset="0" stop-color="#4aa6a0" stop-opacity=".5"/><stop offset="1" stop-color="#4aa6a0" stop-opacity="0"/></linearGradient></defs>
+  <rect width="1200" height="520" fill="#e8eee4"/>
+  <rect y="84" width="1200" height="352" fill="#d6d0c4"/>
+  <rect y="108" width="1200" height="304" fill="#5a5e62"/>
+  <rect class="ds-mylane" y="264" width="1200" height="144" fill="#4aa6a0"/>
+  <path class="ds-dash" d="M-66 260 H1266" stroke="#f2efe6" stroke-width="5" stroke-dasharray="36 30"/>
+  <g fill="#efe6d6" stroke="#d6c9b4" stroke-width="2">
+    <rect x="16" y="8" width="150" height="66"/><rect x="186" y="16" width="120" height="58"/><rect x="326" y="4" width="170" height="70"/><rect x="516" y="14" width="130" height="60"/><rect x="666" y="6" width="160" height="68"/><rect x="846" y="12" width="140" height="62"/><rect x="1006" y="4" width="180" height="70"/>
+    <rect x="26" y="446" width="140" height="68"/><rect x="186" y="452" width="160" height="62"/><rect x="366" y="446" width="120" height="68"/><rect x="506" y="450" width="170" height="64"/><rect x="696" y="446" width="130" height="68"/><rect x="846" y="452" width="150" height="62"/><rect x="1016" y="446" width="170" height="68"/>
+  </g>
+  <g class="ds-car ds-car-a"><rect x="0" y="136" width="66" height="30" rx="7" fill="#ece8e0"/><rect x="48" y="140" width="12" height="22" rx="2" fill="#9db4c8"/><rect class="ds-box" x="-8" y="128" width="82" height="46" rx="4"/></g>
+  <g class="ds-car ds-car-b"><rect x="0" y="196" width="58" height="28" rx="7" fill="#3f6fa0"/><rect x="42" y="200" width="10" height="20" rx="2" fill="#9db4c8"/><rect class="ds-box" x="-8" y="188" width="74" height="44" rx="4"/></g>
+  <g class="ds-bus">
+    <path class="ds-scan" d="M0 336 L-250 266 A260 260 0 0 1 -250 406 Z" fill="url(#ds-g)"/>
+    <rect x="0" y="306" width="176" height="60" rx="8" fill="#b8312f"/><rect x="6" y="312" width="22" height="48" rx="3" fill="#1f2d3a"/><rect x="40" y="312" width="124" height="9" rx="3" fill="#e9c46a"/><rect x="40" y="351" width="124" height="9" rx="3" fill="#e9c46a"/>
+    <rect class="ds-box ds-box-me" x="-8" y="298" width="192" height="76" rx="6"/>
+  </g>
+  <g class="ds-tuk"><rect x="0" y="0" width="46" height="30" rx="11" fill="#2a9d6f"/><rect x="4" y="6" width="10" height="18" rx="3" fill="#1d6e4e"/><rect class="ds-box ds-box-warn" x="-8" y="-8" width="62" height="46" rx="4"/></g>
+  <g class="ds-dog" transform="translate(300 414)"><ellipse cx="0" cy="0" rx="13" ry="7" fill="#7a5a3a"/><circle cx="-13" cy="-4" r="5" fill="#7a5a3a"/><rect class="ds-box ds-box-warn ds-box-pulse" x="-26" y="-16" width="46" height="30" rx="4"/></g>
+  <g class="ds-walker" transform="translate(760 96)"><circle cx="0" cy="0" r="7" fill="#264653"/><rect class="ds-box ds-box-pulse" x="-14" y="-14" width="28" height="28" rx="4"/></g>
+</svg></div>
+</section>
+
+<section class="wrap ds-sec">
+  <ul class="stats stats-4 ds-count">
+    <li><strong data-to="115.7" data-dp="1">115.7</strong><span>km of the A1 mapped, Kandy to Colombo</span></li>
+    <li><strong data-to="14049">14,049</strong><span>lanes, each with its own ID</span></li>
+    <li><strong data-to="1728">1,728</strong><span>lane-kilometres in the road network</span></li>
+    <li><strong data-to="33">33</strong><span>traffic signals on the network</span></li>
+  </ul>
+</section>
+
+<section class="wrap ds-sec">
+  <div class="ds-head"><p class="kicker">How it is done today</p><h2>How the big players teach cars to drive</h2>
+  <p class="lede">Nobody teaches a car only on real roads. There are not enough rare moments, and the dangerous ones cannot be staged. Everyone mixes real driving with simulation.</p></div>
+  <div class="ds-cards"><article class="ds-card ds-reveal" data-i="0"><p class="ds-card-k">Cameras only</p><h3>Tesla</h3><p>Learns from video sent back by its own customer cars, trains neural networks on it, and uses simulation for the rare and dangerous moments nobody wants to wait for on a real road.</p></article><article class="ds-card ds-reveal" data-i="1"><p class="ds-card-k">Lidar, radar and cameras</p><h3>Waymo</h3><p>Detailed maps of every street it serves, and a huge number of simulated miles: every change is tested on replayed and invented situations before it drives a passenger.</p></article><article class="ds-card ds-reveal" data-i="2"><p class="ds-card-k">Learns end to end</p><h3>Wayve</h3><p>One network goes from camera pictures to steering, trained on driving data, with a generative model that can make new driving video to train on.</p></article><article class="ds-card ds-reveal" data-i="3"><p class="ds-card-k">Simulation for everyone</p><h3>NVIDIA</h3><p>Sells the computers and the simulation tools other car makers train on, including models that generate realistic driving scenes.</p></article><article class="ds-card ds-reveal" data-i="4"><p class="ds-card-k">Open source, on Unreal</p><h3>CARLA</h3><p>The open simulator that research labs use. Built on Unreal Engine, like LankaVerse, with sensors, traffic and repeatable scenarios.</p></article></div>
+</section>
+
+<section class="ds-band">
+  <div class="wrap ds-sec">
+    <div class="ds-head"><p class="kicker">The gap</p><h2>Sri Lankan roads are not in the training data</h2>
+    <p class="lede">Most public driving datasets were recorded in the United States, Europe and China. A car that learned there has never met these.</p></div>
+    <ul class="ds-diff"><li class="ds-reveal" data-i="0"><strong>Traffic keeps left</strong><span>Most training data comes from right-hand traffic.</span></li><li class="ds-reveal" data-i="1"><strong>Three-wheelers</strong><span>Small, quick, and they use any gap there is.</span></li><li class="ds-reveal" data-i="2"><strong>Buses</strong><span>They pull in and out of halts anywhere, often in front of you.</span></li><li class="ds-reveal" data-i="3"><strong>Unmarked lanes</strong><span>In Kandy town the lane is where the traffic is, not where the paint is.</span></li><li class="ds-reveal" data-i="4"><strong>Hill roads</strong><span>Hairpins, steep grades and no verge, like the Kadugannawa pass.</span></li><li class="ds-reveal" data-i="5"><strong>The road edge</strong><span>Dogs, cattle, people walking, stalls and parked tuk-tuks.</span></li><li class="ds-reveal" data-i="6"><strong>Monsoon rain</strong><span>Water on the road, glare and spray, for weeks at a time.</span></li></ul>
+  </div>
+</section>
+
+<section class="wrap ds-sec">
+  <div class="ds-head"><p class="kicker">How LankaVerse brings it</p><h2>From a 1:1 map to a test track</h2></div>
+  <ol class="ds-steps"><li class="ds-reveal" data-i="0"><span class="ds-n">1</span><div><h3>The real roads, 1:1</h3><p>Every road comes from OpenStreetMap and real height data, so a road in the simulation is where the real road is, bend for bend.</p></div></li><li class="ds-reveal" data-i="1"><span class="ds-n">2</span><div><h3>Every lane has an ID</h3><p>Each road, lane, border, junction, signal and sign has a permanent ID that never changes, the way an HD map works.</p></div></li><li class="ds-reveal" data-i="2"><span class="ds-n">3</span><div><h3>The truth for every frame</h3><p>The simulation knows what each pixel is, where the lane borders are and how far away everything is. Real footage has to be labelled by hand for that.</p></div></li><li class="ds-reveal" data-i="3"><span class="ds-n">4</span><div><h3>Situations you can replay</h3><p>A three-wheeler cutting in at Getambe. A bus pulling out of a halt. A dog crossing at night. The same moment, run a thousand times, in rain or sun.</p></div></li><li class="ds-reveal" data-i="4"><span class="ds-n">5</span><div><h3>Standard formats</h3><p>The road map as OpenDRIVE, the labels as OpenLABEL, with converters to the formats research teams already use.</p></div></li><li class="ds-reveal" data-i="5"><span class="ds-n">6</span><div><h3>Test before the road</h3><p>Software that drives Kandy in the simulation, again and again, before it ever drives a real street.</p></div></li></ol>
+</section>
+
+<section class="wrap ds-sec">
+  <div class="ds-head"><p class="kicker">Where it stands</p><h2>What is ready, and what comes next</h2></div>
+  <div class="ds-state">
+    <div class="ds-reveal"><h3><i class="ds-dot ds-done"></i>Ready</h3><ul><li>Real road network at 1:1, Kandy and the whole A1</li><li>Permanent IDs for roads, lanes, borders, junctions, signals and signs</li><li>A first OpenDRIVE road map</li><li>A self-driving test bus that follows the route and reports where it struggles</li></ul></div>
+    <div class="ds-reveal"><h3><i class="ds-dot ds-next"></i>Next</h3><ul><li>The simulation knows which lane every wheel and every pixel is on</li><li>Ground truth pictures: what each pixel is, lane borders, depth</li><li>Export in OpenLABEL</li></ul></div>
+    <div class="ds-reveal"><h3><i class="ds-dot ds-later"></i>Later</h3><ul><li>Traffic: three-wheelers, buses, cars, people</li><li>Replayable situations in OpenSCENARIO</li><li>Lidar and radar, rain and night</li></ul></div>
+  </div>
+  <p class="ds-note">No dates. The simulation comes first, and this grows out of it. Follow it in the <a href="/blog">build blog</a> and on the <a href="/map">progress map</a>.</p>
+</section>
+
+<section class="wrap-narrow ds-sec">
+  <h2>Questions</h2>
+  <div class="faq"><details><summary>Can a simulation be used to train a self-driving car?</summary><p>Yes. Self-driving teams already train and test in simulators, because the simulator knows the right answer for every frame: where each lane is, what every pixel shows, how far away everything is. Getting those answers from real camera footage means labelling it by hand. CARLA, the best known open simulator, is built on Unreal Engine, the same engine LankaVerse uses.</p></details><details><summary>How does Tesla train its self-driving software?</summary><p>Tesla uses cameras only and trains neural networks on video clips collected from its customer cars, then uses simulation for situations that are rare or dangerous to record. Other companies, such as Waymo, add lidar and radar and drive very large numbers of simulated miles before a change reaches the road.</p></details><details><summary>Why does Sri Lanka need its own driving data?</summary><p>Most public driving datasets come from the United States, Europe and China. Sri Lankan roads are different: traffic keeps left, three-wheelers and buses cut in and stop anywhere, town lanes are often unmarked, hill roads have hairpins, and dogs, cattle and people share the road edge. A system that has never seen that will not handle it well.</p></details><details><summary>Is LankaVerse a self-driving car company?</summary><p>No. LankaVerse is a simulation first. Because its roads are built 1:1 from real map data, every lane already has a permanent ID, which is the starting point for using the same world as a test track for driving software. That work is planned, not finished.</p></details></div>
+</section>
+<section class="wrap block support" id="help" aria-labelledby="support-h">
+  <div class="support-in">
+    <img class="support-mark" src="/assets/logo.svg?v=009b2042" alt="" width="64" height="64">
+    <div>
+      <h2 id="support-h">Help build it</h2>
+      <p>LankaVerse is made in Kandy, in spare time. If you want to see it keep going, join the Discord or get in touch.</p>
+      <p class="support-more">Photos of Kandy streets, local knowledge, sounds, 3D models or testing all help.</p>
+    </div>
+    <p class="support-actions">
+      <a class="btn btn-coffee" href="https://discord.com/channels/1262426880955514972/1282636658822348926" rel="noopener" target="_blank">Join the Discord</a>
+      <a class="btn btn-ghost" href="mailto:lankaverse@meshydra.com">lankaverse@meshydra.com</a>
+      <a class="btn btn-ghost btn-small" href="https://buymeacoffee.com/meshydra" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5Z" fill="currentColor"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 3.5c-.8 1 .8 2-.2 3.2M12 3.5c-.8 1 .8 2-.2 3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Buy me a coffee</a>
+    </p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>LankaVerse</strong> is Sri Lanka's first 1:1 simulation, made in Kandy, Sri Lanka.<br><span class="quiet">© 2026 LankaVerse Studios. All rights reserved.</span></p>
+    <p class="foot-links"><a href="/blog">Blog</a><a href="/map">Map</a><a href="/self-driving">Self-driving</a><a href="/feed.xml">RSS</a><a href="/terms">Terms</a><a href="https://discord.com/channels/1262426880955514972/1282636658822348926" rel="noopener" target="_blank">Discord</a><a href="mailto:lankaverse@meshydra.com">lankaverse@meshydra.com</a></p>
+  </div>
+</footer>
+<script type="module" src="/assets/site.js?v=9c60b23c"></script>
+<script type="module" src="/assets/drive.js?v=82510a4c"></script>
+</body>
+</html>

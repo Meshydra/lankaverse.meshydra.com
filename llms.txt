@@ -1,0 +1,103 @@
+# LankaVerse: Sri Lanka's first 1:1 simulation
+
+> LankaVerse is Sri Lanka's first 1:1 simulation: a free roam driving simulation set in the real Kandy, built street by street from map data at true scale. This is the build blog and progress map, from day 1.
+
+LankaVerse is a Sri Lankan free roam simulation set in the real Kandy. The roads come from map data at 1:1, the town is rebuilt one street at a time, and this blog is where every day of the work gets written down, from day 1.
+
+- Made in Kandy, Sri Lanka. Day 1 of the build: 30 October 2026.
+- Progress map: https://lankaverse.meshydra.com/map
+- Status: in development, not playable yet, no release date.
+- Contact: lankaverse@meshydra.com, Discord: https://discord.com/channels/1262426880955514972/1282636658822348926
+
+## Questions
+
+### What is LankaVerse?
+
+LankaVerse is a Sri Lankan free roam driving simulation set in the real Kandy. The roads come from OpenStreetMap and real height data at 1:1, and the town is rebuilt street by street to match the real one.
+
+### Is LankaVerse Sri Lanka's first 1:1 simulation?
+
+Yes. LankaVerse is Sri Lanka's first 1:1 simulation: every road in Kandy and the 115.7 km A1 to Colombo comes from OpenStreetMap and real height data at true scale, and the town is rebuilt building by building to match the real one.
+
+### Is LankaVerse a Sri Lankan free roam simulation?
+
+Yes. LankaVerse is a free roam simulation set in Sri Lanka: you drive around the real Kandy, built 1:1 from map data, with no set route. The progress map shows which streets are already done.
+
+### Where is LankaVerse set?
+
+Kandy, in Sri Lanka's hill country. The work area is everything inside the Mahaweli loop: the town centre, Katugastota, Polgolla, Tennekumbura and Peradeniya. The A1 road down to Colombo (115.7 km) is mapped and comes later.
+
+### Can I play LankaVerse yet?
+
+Not yet. LankaVerse is in development and there is no release date. A build other people can play is on the roadmap after Kandy and its landmarks are done.
+
+### What engine is LankaVerse made in?
+
+Unreal Engine 5.8, with real map data turned into roads, ground and buildings.
+
+### What can you drive?
+
+The SLTB bus, with its own driving model: dual rear tyres, leaf springs, air brakes and a 6-speed gearbox. A small car is in too, for getting around town.
+
+### Who makes LankaVerse?
+
+LankaVerse is made in Kandy, Sri Lanka, in spare time. Every day of work is written up on the build blog, from day 1 (30 October 2026).
+
+### Will LankaVerse be used for self-driving cars?
+
+That is the plan. Because the roads are built 1:1 and every lane has a permanent ID, the same world can become a test track for self-driving software on Sri Lankan roads. The self-driving page explains how.
+
+### How can I help?
+
+Join the LankaVerse Discord, or email lankaverse@meshydra.com with photos of Kandy streets, local knowledge, sounds, 3D models or testing help.
+
+## Build blog
+
+- [Day 60: Small repairs on the lake road](https://lankaverse.meshydra.com/blog/2026-12-28-small-repairs-on-the-lake-road.md): A day of small repairs on Sri Dalada Veediya and the square behind the temple. Shop walls that glowed white are a soft cream again, the stone steps by the lake are closed up, and the square's paving meets the road without a gap.
+- [Day 57: Down to the water](https://lankaverse.meshydra.com/blog/2026-12-25-down-to-the-water.md): The lake road and the Temple of the Tooth have come down and now sit about a metre over the water, as they do in photos. A grass bank has replaced a grey wall, the forecourt paving has joints, and the north pavement follows the slope.
+- [Day 56: Shops under the arches](https://lankaverse.meshydra.com/blog/2026-12-24-shops-under-the-arches.md): The Queen's Hotel on Sri Dalada Veediya has its arcade now, with shops behind the arches, a proper entrance with red steps and calmer walls. The corner by the lake is a clean plaza, and the road has lost its shiny streaks.
+- [Day 54: The lake walk and the cloud wall](https://lankaverse.meshydra.com/blog/2026-12-22-the-lake-walk-and-the-cloud-wall.md): The one road I am finishing runs out along Kandy Lake, so this week went into the lake walk. The cloud wall was rebuilt from photos, the walk was laid out the way the real one is, and the island got its hedge, gateway and palms.
+- [Day 49: One road, taken to the max](https://lankaverse.meshydra.com/blog/2026-12-17-one-road-taken-to-the-max.md): Instead of spreading thin across all of Kandy, I picked one road and I am finishing it completely. Sri Dalada Veediya, past the Queen's Hotel and along the lake, is getting every detail a finished street has.
+- [Day 47: Back after the move, and the hill lanes](https://lankaverse.meshydra.com/blog/2026-12-15-back-after-the-move-the-hill-lanes.md): A quiet blog for a while because I moved house last week. The work kept going: the small hill lanes round Kandy are filling in, and almost half of the town's street fronts now match the real houses.
+- [Day 35: Real grass and the Bahirawakanda Buddha](https://lankaverse.meshydra.com/blog/2026-12-03-real-grass-and-the-bahirawakanda-buddha.md): The grass on the hills round Kandy is now real blades with colour patches, the Bahirawakanda Buddha has a proper close-up, and more streets are filled in.
+- [Day 34: The map so far](https://lankaverse.meshydra.com/blog/2026-12-02-the-map-so-far.md): Kandy as one picture: every street and building in the work area, with the streets that match the real town in green.
+- [Day 33: Weathered roads and a Kandy sky](https://lankaverse.meshydra.com/blog/2026-12-01-weathered-roads-and-a-kandy-sky.md): The roads were too black and too clean. Now they are pale, sun-bleached and cracked like the real ones, the walls have rain streaks, and the sky is softer and cheaper.
+- [Day 31: Out of town: 2,022 shop units and 195 props](https://lankaverse.meshydra.com/blog/2026-11-29-out-of-town-2022-shop-units.md): Peradeniya Road to the Botanic Gardens, the A1 past Getambe, Katugastota Road and William Gopallawa Mawatha, 2,022 shop units in all. Plus 195 Sri Lankan props of our own, from king coconut piles to CEB poles.
+- [Day 30: Looking through the shop windows](https://lankaverse.meshydra.com/blog/2026-11-28-looking-through-the-shop-windows.md): Real rooms behind the glass: cafes with cake counters, banks with teller counters, shops with shelves. Dalada Veediya matched to what you actually see through each front.
+- [Day 29: Bogambara and KCC](https://lankaverse.meshydra.com/blog/2026-11-27-bogambara-and-kcc.md): Two more Kandy landmarks: Bogambara Stadium with its track, stands and pavilion, and the Kandy City Centre mall with its glass pyramid.
+- [Day 28: Five kovils](https://lankaverse.meshydra.com/blog/2026-11-26-five-kovils.md): Every Hindu kovil and devale inside the Kandy area, built the same way as the temple. The Kataragama Devalaya gate has real reference; the rest are honest guesses.
+- [Day 27: The Temple of the Tooth, first version](https://lankaverse.meshydra.com/blog/2026-11-25-the-temple-of-the-tooth-first-version.md): A first model from the real map outlines, then a second version checked against 130 photos. The Temple of the Tooth is standing in the simulation.
+- [Day 26: The town fills in: 675 shop units](https://lankaverse.meshydra.com/blog/2026-11-24-the-town-fills-in-675-shop-units.md): King Street, Trincomalee Street, Cross Street, Hill Street, Deva Veediya and Wadugodapitiya Veediya went in. The town went from 113 shop units to 675.
+- [Day 25: A better way to build](https://lankaverse.meshydra.com/blog/2026-11-23-a-better-way-to-build.md): Survey first, then build, then check the whole town in one pass. A 20-second preview without the simulation, and the whole shop grid surveyed in about an hour.
+- [Day 24: Dalada Veediya and Colombo Street](https://lankaverse.meshydra.com/blog/2026-11-22-dalada-veediya-and-colombo-street.md): From the clock tower to Queen's Hotel, then Colombo Street and Kotugodella Veediya. Boards on the wrong shops and see-through vans, both fixed.
+- [Day 23: Yatinuwara Veediya, top to bottom](https://lankaverse.meshydra.com/blog/2026-11-21-yatinuwara-veediya-top-to-bottom.md): Blocks 5, 6 and 7 finish Yatinuwara Veediya, both sides. And a sheet of grass that buried the town, but only from above.
+- [Day 22: Grass, not sand](https://lankaverse.meshydra.com/blog/2026-11-20-grass-not-sand.md): The ground was a stretched satellite picture that read as sand. Now it is grass, worn patches and red-brown earth on the banks.
+- [Day 21: Roads that sit on the ground](https://lankaverse.meshydra.com/blog/2026-11-19-roads-that-sit-on-the-ground.md): Roads on the hills were floating, sometimes by more than 5 m. Both directions now share one height, with retaining walls where the ground falls away.
+- [Day 20: Where the street is, and a car](https://lankaverse.meshydra.com/blog/2026-11-18-where-the-street-is-and-a-car.md): Twenty-one shops along Yatinuwara Veediya built with real depth, an honest list of what is still wrong, and a small car to drive the streets.
+- [Day 19: Details, pavement, trees and the road](https://lankaverse.meshydra.com/blog/2026-11-17-details-pavement-trees-and-the-road.md): Grille gates made of real bars, black and white kerb stones, trees where they really stand, and a road that no longer drops 2 m in 12.
+- [Day 18: No more flat boxes](https://lankaverse.meshydra.com/blog/2026-11-16-no-more-flat-boxes.md): A block is not one box. Separate shops, each with its own width, height and a front with real depth, and every board redrawn by hand.
+- [Day 17: Matching the real street](https://lankaverse.meshydra.com/blog/2026-11-15-matching-the-real-street.md): Down Sri Dalada Veediya and Yatinuwara Veediya one building at a time: floors, roof, colour, shop. Then the flat-box problem.
+- [Day 16: Every street, lane and footpath](https://lankaverse.meshydra.com/blog/2026-11-14-every-street-lane-and-footpath.md): Every road has its own width now, and everything that is not a road is in too: driveways, footpaths, steps, temple and school paths.
+- [Day 15: The Kandy city pass](https://lankaverse.meshydra.com/blog/2026-11-13-the-kandy-city-pass.md): Buildings got a style, a height and a proper roof. The lake has water, its wall and a walk round it.
+- [Day 14: Kandy first](https://lankaverse.meshydra.com/blog/2026-11-12-kandy-first.md): Stop spreading thin. Kandy comes first, done properly: 237 named streets and 17,158 building outlines inside the Mahaweli loop.
+- [Day 13: Flying over Kandy](https://lankaverse.meshydra.com/blog/2026-11-11-flying-over-kandy.md): A free camera over Kandy, the town as white blocks and flat roofs. This is where Kandy first started to matter.
+- [Day 12: The looks pass, part 3, and a route test](https://lankaverse.meshydra.com/blog/2026-11-10-the-looks-pass-part-3-and-a-route-test.md): The last round of the looks pass, then a route test from km 0 to km 109. The Colombo end still tips the bus over.
+- [Day 11: The looks pass, part 2](https://lankaverse.meshydra.com/blog/2026-11-09-the-looks-pass-part-2.md): More of the looks pass: the same spots along the road again, each from six cameras, with Kandy getting the most rounds.
+- [Day 10: The looks pass, part 1](https://lankaverse.meshydra.com/blog/2026-11-08-the-looks-pass-part-1.md): The roadside starts to look Sri Lankan: shop fronts, signals, bus stops, concrete poles with sagging wires. Six cameras at every spot.
+- [Day 9: Plants, again and again](https://lankaverse.meshydra.com/blog/2026-11-07-plants-again-and-again.md): Five more rounds on the same spots until the green looked right and not every tree was the same.
+- [Day 8: Materials test](https://lankaverse.meshydra.com/blog/2026-11-06-materials-test.md): Road and roof materials, checked from high up and from inside the bus.
+- [Day 7: Nanite off](https://lankaverse.meshydra.com/blog/2026-11-05-nanite-off.md): Windows went missing at SM5. Nanite is now off for the world tiles.
+- [Day 6: Plants came in grey](https://lankaverse.meshydra.com/blog/2026-11-04-plants-came-in-grey.md): Trees and bushes went in and drew grey. A missing material flag, now fixed after every import.
+- [Day 5: The road is in: barriers and rails](https://lankaverse.meshydra.com/blog/2026-11-03-the-road-is-in-barriers-and-rails.md): The world tiles went into the engine: 186 road tiles and 751 terrain tiles. The bus could finally drive the real road.
+- [Day 4: The bus, in Blender](https://lankaverse.meshydra.com/blog/2026-11-02-the-bus-in-blender.md): A red SLTB Lanka Ashok Leyland, rebuilt in Blender against 660 photos. The front took three goes.
+- [Day 3: A driving model on a test track](https://lankaverse.meshydra.com/blog/2026-11-01-a-driving-model-on-a-test-track.md): An empty C++ project, then a bus that drives on a flat test track: Pacejka tyres, dual rear wheels, leaf springs, air brakes and a 6-speed gearbox.
+- [Day 2: Map data: 115.7 km of road](https://lankaverse.meshydra.com/blog/2026-10-31-map-data-115-7-km-of-road.md): The road from OpenStreetMap and the ground from Copernicus height data. The route came out at 115.7 km.
+- [Day 1: The idea: Kandy, 1:1](https://lankaverse.meshydra.com/blog/2026-10-30-the-idea-kandy-1-1.md): A driving simulation in the real Sri Lanka, built 1:1 from open map data, starting with the A1 from Kandy to Colombo.
+
+## More
+
+- [Home](https://lankaverse.meshydra.com/): what LankaVerse is, the roadmap
+- [Map](https://lankaverse.meshydra.com/map): the whole Kandy area, finished streets in green
+- [Self-driving](https://lankaverse.meshydra.com/self-driving): how self-driving cars learn, and the plan to make the simulation a test track for Sri Lankan roads
+- [All posts in one file](https://lankaverse.meshydra.com/llms-full.txt)
+- [RSS](https://lankaverse.meshydra.com/feed.xml)

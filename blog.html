@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build blog, day by day · LankaVerse, Sri Lanka&#39;s first 1:1 simulation</title>
+<meta name="description" content="The LankaVerse build blog: what got worked on, what broke and what was decided, every day since day 1. Building a 1:1 Sri Lankan free roam simulation of Kandy in Unreal.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="LankaVerse">
+<meta name="keywords" content="Sri Lanka&#39;s first 1:1 simulation, 1:1 Sri Lanka, Sri Lankan free roam simulation, Sri Lanka open world simulation, Kandy driving simulation, Sri Lanka bus simulator, Sri Lanka simulation, Kandy 1:1, self-driving Sri Lanka, LankaVerse">
+<link rel="canonical" href="https://lankaverse.meshydra.com/blog">
+<meta property="og:type" content="website"><meta property="og:site_name" content="LankaVerse"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Build blog, day by day"><meta property="og:description" content="The LankaVerse build blog: what got worked on, what broke and what was decided, every day since day 1. Building a 1:1 Sri Lankan free roam simulation of Kandy in Unreal.">
+<meta property="og:url" content="https://lankaverse.meshydra.com/blog"><meta property="og:image" content="https://lankaverse.meshydra.com/assets/og.jpg?v=29748c25"><meta property="og:image:alt" content="The same corner of Sri Dalada Veediya in the simulation on 16 December and on 25 December">
+
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Build blog, day by day"><meta name="twitter:description" content="The LankaVerse build blog: what got worked on, what broke and what was decided, every day since day 1. Building a 1:1 Sri Lankan free roam simulation of Kandy in Unreal."><meta name="twitter:image" content="https://lankaverse.meshydra.com/assets/og.jpg?v=29748c25">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"LankaVerse build blog","url":"https://lankaverse.meshydra.com/blog","description":"Building LankaVerse, a Sri Lankan free roam simulation set in the real Kandy, day by day since day 1.","author":{"@type":"Organization","name":"LankaVerse","url":"https://lankaverse.meshydra.com/"},"blogPost":[{"@type":"BlogPosting","headline":"Small repairs on the lake road","url":"https://lankaverse.meshydra.com/blog/2026-12-28-small-repairs-on-the-lake-road","datePublished":"2026-12-28"},{"@type":"BlogPosting","headline":"Down to the water","url":"https://lankaverse.meshydra.com/blog/2026-12-25-down-to-the-water","datePublished":"2026-12-25"},{"@type":"BlogPosting","headline":"Shops under the arches","url":"https://lankaverse.meshydra.com/blog/2026-12-24-shops-under-the-arches","datePublished":"2026-12-24"},{"@type":"BlogPosting","headline":"The lake walk and the cloud wall","url":"https://lankaverse.meshydra.com/blog/2026-12-22-the-lake-walk-and-the-cloud-wall","datePublished":"2026-12-22"},{"@type":"BlogPosting","headline":"One road, taken to the max","url":"https://lankaverse.meshydra.com/blog/2026-12-17-one-road-taken-to-the-max","datePublished":"2026-12-17"},{"@type":"BlogPosting","headline":"Back after the move, and the hill lanes","url":"https://lankaverse.meshydra.com/blog/2026-12-15-back-after-the-move-the-hill-lanes","datePublished":"2026-12-15"},{"@type":"BlogPosting","headline":"Real grass and the Bahirawakanda Buddha","url":"https://lankaverse.meshydra.com/blog/2026-12-03-real-grass-and-the-bahirawakanda-buddha","datePublished":"2026-12-03"},{"@type":"BlogPosting","headline":"The map so far","url":"https://lankaverse.meshydra.com/blog/2026-12-02-the-map-so-far","datePublished":"2026-12-02"},{"@type":"BlogPosting","headline":"Weathered roads and a Kandy sky","url":"https://lankaverse.meshydra.com/blog/2026-12-01-weathered-roads-and-a-kandy-sky","datePublished":"2026-12-01"},{"@type":"BlogPosting","headline":"Out of town: 2,022 shop units and 195 props","url":"https://lankaverse.meshydra.com/blog/2026-11-29-out-of-town-2022-shop-units","datePublished":"2026-11-29"},{"@type":"BlogPosting","headline":"Looking through the shop windows","url":"https://lankaverse.meshydra.com/blog/2026-11-28-looking-through-the-shop-windows","datePublished":"2026-11-28"},{"@type":"BlogPosting","headline":"Bogambara and KCC","url":"https://lankaverse.meshydra.com/blog/2026-11-27-bogambara-and-kcc","datePublished":"2026-11-27"},{"@type":"BlogPosting","headline":"Five kovils","url":"https://lankaverse.meshydra.com/blog/2026-11-26-five-kovils","datePublished":"2026-11-26"},{"@type":"BlogPosting","headline":"The Temple of the Tooth, first version","url":"https://lankaverse.meshydra.com/blog/2026-11-25-the-temple-of-the-tooth-first-version","datePublished":"2026-11-25"},{"@type":"BlogPosting","headline":"The town fills in: 675 shop units","url":"https://lankaverse.meshydra.com/blog/2026-11-24-the-town-fills-in-675-shop-units","datePublished":"2026-11-24"},{"@type":"BlogPosting","headline":"A better way to build","url":"https://lankaverse.meshydra.com/blog/2026-11-23-a-better-way-to-build","datePublished":"2026-11-23"},{"@type":"BlogPosting","headline":"Dalada Veediya and Colombo Street","url":"https://lankaverse.meshydra.com/blog/2026-11-22-dalada-veediya-and-colombo-street","datePublished":"2026-11-22"},{"@type":"BlogPosting","headline":"Yatinuwara Veediya, top to bottom","url":"https://lankaverse.meshydra.com/blog/2026-11-21-yatinuwara-veediya-top-to-bottom","datePublished":"2026-11-21"},{"@type":"BlogPosting","headline":"Grass, not sand","url":"https://lankaverse.meshydra.com/blog/2026-11-20-grass-not-sand","datePublished":"2026-11-20"},{"@type":"BlogPosting","headline":"Roads that sit on the ground","url":"https://lankaverse.meshydra.com/blog/2026-11-19-roads-that-sit-on-the-ground","datePublished":"2026-11-19"},{"@type":"BlogPosting","headline":"Where the street is, and a car","url":"https://lankaverse.meshydra.com/blog/2026-11-18-where-the-street-is-and-a-car","datePublished":"2026-11-18"},{"@type":"BlogPosting","headline":"Details, pavement, trees and the road","url":"https://lankaverse.meshydra.com/blog/2026-11-17-details-pavement-trees-and-the-road","datePublished":"2026-11-17"},{"@type":"BlogPosting","headline":"No more flat boxes","url":"https://lankaverse.meshydra.com/blog/2026-11-16-no-more-flat-boxes","datePublished":"2026-11-16"},{"@type":"BlogPosting","headline":"Matching the real street","url":"https://lankaverse.meshydra.com/blog/2026-11-15-matching-the-real-street","datePublished":"2026-11-15"},{"@type":"BlogPosting","headline":"Every street, lane and footpath","url":"https://lankaverse.meshydra.com/blog/2026-11-14-every-street-lane-and-footpath","datePublished":"2026-11-14"},{"@type":"BlogPosting","headline":"The Kandy city pass","url":"https://lankaverse.meshydra.com/blog/2026-11-13-the-kandy-city-pass","datePublished":"2026-11-13"},{"@type":"BlogPosting","headline":"Kandy first","url":"https://lankaverse.meshydra.com/blog/2026-11-12-kandy-first","datePublished":"2026-11-12"},{"@type":"BlogPosting","headline":"Flying over Kandy","url":"https://lankaverse.meshydra.com/blog/2026-11-11-flying-over-kandy","datePublished":"2026-11-11"},{"@type":"BlogPosting","headline":"The looks pass, part 3, and a route test","url":"https://lankaverse.meshydra.com/blog/2026-11-10-the-looks-pass-part-3-and-a-route-test","datePublished":"2026-11-10"},{"@type":"BlogPosting","headline":"The looks pass, part 2","url":"https://lankaverse.meshydra.com/blog/2026-11-09-the-looks-pass-part-2","datePublished":"2026-11-09"},{"@type":"BlogPosting","headline":"The looks pass, part 1","url":"https://lankaverse.meshydra.com/blog/2026-11-08-the-looks-pass-part-1","datePublished":"2026-11-08"},{"@type":"BlogPosting","headline":"Plants, again and again","url":"https://lankaverse.meshydra.com/blog/2026-11-07-plants-again-and-again","datePublished":"2026-11-07"},{"@type":"BlogPosting","headline":"Materials test","url":"https://lankaverse.meshydra.com/blog/2026-11-06-materials-test","datePublished":"2026-11-06"},{"@type":"BlogPosting","headline":"Nanite off","url":"https://lankaverse.meshydra.com/blog/2026-11-05-nanite-off","datePublished":"2026-11-05"},{"@type":"BlogPosting","headline":"Plants came in grey","url":"https://lankaverse.meshydra.com/blog/2026-11-04-plants-came-in-grey","datePublished":"2026-11-04"},{"@type":"BlogPosting","headline":"The road is in: barriers and rails","url":"https://lankaverse.meshydra.com/blog/2026-11-03-the-road-is-in-barriers-and-rails","datePublished":"2026-11-03"},{"@type":"BlogPosting","headline":"The bus, in Blender","url":"https://lankaverse.meshydra.com/blog/2026-11-02-the-bus-in-blender","datePublished":"2026-11-02"},{"@type":"BlogPosting","headline":"A driving model on a test track","url":"https://lankaverse.meshydra.com/blog/2026-11-01-a-driving-model-on-a-test-track","datePublished":"2026-11-01"},{"@type":"BlogPosting","headline":"Map data: 115.7 km of road","url":"https://lankaverse.meshydra.com/blog/2026-10-31-map-data-115-7-km-of-road","datePublished":"2026-10-31"},{"@type":"BlogPosting","headline":"The idea: Kandy, 1:1","url":"https://lankaverse.meshydra.com/blog/2026-10-30-the-idea-kandy-1-1","datePublished":"2026-10-30"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LankaVerse","item":"https://lankaverse.meshydra.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://lankaverse.meshydra.com/blog"}]}</script>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.svg?v=009b2042" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch.png?v=70b543b6">
+
+<link rel="alternate" type="application/rss+xml" title="LankaVerse devlog" href="/feed.xml">
+<link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fc5f2c2b">
+<script src="/assets/ga.js?v=5a48d783"></script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W7XHGGLP"></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <nav class="top-l" aria-label="Main">
+      <a href="/blog" aria-current="page">Blog</a>
+      <a href="/map">Map</a>
+      <a href="/#roadmap" class="hide-s">Roadmap</a>
+    </nav>
+    <a class="brand" href="/" aria-label="LankaVerse home"><img class="mark mark-c" src="/assets/logo.svg?v=009b2042" alt="" width="34" height="34"><img class="mark mark-w" src="/assets/logo-white.svg?v=563f45f3" alt="" width="34" height="34"><span>LankaVerse</span></a>
+    <nav class="top-r" aria-label="More">
+      <a href="/self-driving" class="nw">Self-driving</a>
+      <a href="/#help" class="hide-s">Help</a>
+      
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap page-head">
+  <p class="kicker">Blog</p>
+  <h1>Everything since day 1</h1>
+  <p class="lede">What I worked on, what broke and what I decided, in the order it happened. Day 1 was 30 October 2026.</p>
+</section>
+<section class="wrap timeline">
+  <div class="tl-day">
+    <div class="tl-label"><span>Day 60</span><time datetime="2026-12-28">28 December 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-12-28-small-repairs-on-the-lake-road" class="card-link">
+    <img src="/media/m-stone-steps-28dec.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 60</span> · <time datetime="2026-12-28">28 December 2026</time></p>
+      <h3>Small repairs on the lake road</h3>
+      <p>A day of small repairs on Sri Dalada Veediya and the square behind the temple. Shop walls that glowed white are a soft cream again, the stone steps by the lake are closed up, and the square&#39;s paving meets the road without a gap.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 57</span><time datetime="2026-12-25">25 December 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-12-25-down-to-the-water" class="card-link">
+    <img src="/media/m-grass-bank-temple-after.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 57</span> · <time datetime="2026-12-25">25 December 2026</time></p>
+      <h3>Down to the water</h3>
+      <p>The lake road and the Temple of the Tooth have come down and now sit about a metre over the water, as they do in photos. A grass bank has replaced a grey wall, the forecourt paving has joints, and the north pavement follows the slope.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 56</span><time datetime="2026-12-24">24 December 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-12-24-shops-under-the-arches" class="card-link">
+    <img src="/media/m-arcade-front-after.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 56</span> · <time datetime="2026-12-24">24 December 2026</time></p>
+      <h3>Shops under the arches</h3>
+      <p>The Queen&#39;s Hotel on Sri Dalada Veediya has its arcade now, with shops behind the arches, a proper entrance with red steps and calmer walls. The corner by the lake is a clean plaza, and the road has lost its shiny streaks.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 54</span><time datetime="2026-12-22">22 December 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-12-22-the-lake-walk-and-the-cloud-wall" class="card-link">
+    <img src="/media/m-lakewalk-bench-wall.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 54</span> · <time datetime="2026-12-22">22 December 2026</time></p>
+      <h3>The lake walk and the cloud wall</h3>
+      <p>The one road I am finishing runs out along Kandy Lake, so this week went into the lake walk. The cloud wall was rebuilt from photos, the walk was laid out the way the real one is, and the island got its hedge, gateway and palms.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 49</span><time datetime="2026-12-17">17 December 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-12-17-one-road-taken-to-the-max" class="card-link">
+    <img src="/media/m-oneroad-three-wheeler.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 49</span> · <time datetime="2026-12-17">17 December 2026</time></p>
+      <h3>One road, taken to the max</h3>
+      <p>Instead of spreading thin across all of Kandy, I picked one road and I am finishing it completely. Sri Dalada Veediya, past the Queen&#39;s Hotel and along the lake, is getting every detail a finished street has.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 47</span><time datetime="2026-12-15">15 December 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-12-15-back-after-the-move-the-hill-lanes" class="card-link">
+    <img src="/media/m-queens-hotel-lake.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 47</span> · <time datetime="2026-12-15">15 December 2026</time></p>
+      <h3>Back after the move, and the hill lanes</h3>
+      <p>A quiet blog for a while because I moved house last week. The work kept going: the small hill lanes round Kandy are filling in, and almost half of the town&#39;s street fronts now match the real houses.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 35</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-12-03-real-grass-and-the-bahirawakanda-buddha" class="card-link">
+    <img src="/media/m-grass-bank.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 35</span> · <time datetime="2026-12-03">3 December 2026</time></p>
+      <h3>Real grass and the Bahirawakanda Buddha</h3>
+      <p>The grass on the hills round Kandy is now real blades with colour patches, the Bahirawakanda Buddha has a proper close-up, and more streets are filled in.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 34</span><time datetime="2026-12-02">2 December 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-12-02-the-map-so-far" class="card-link">
+    <img src="/media/m-progress-town.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 34</span> · <time datetime="2026-12-02">2 December 2026</time></p>
+      <h3>The map so far</h3>
+      <p>Kandy as one picture: every street and building in the work area, with the streets that match the real town in green.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 33</span><time datetime="2026-12-01">1 December 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-12-01-weathered-roads-and-a-kandy-sky" class="card-link">
+    <img src="/media/e7-road-street.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 33</span> · <time datetime="2026-12-01">1 December 2026</time></p>
+      <h3>Weathered roads and a Kandy sky</h3>
+      <p>The roads were too black and too clean. Now they are pale, sun-bleached and cracked like the real ones, the walls have rain streaks, and the sky is softer and cheaper.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 31</span><time datetime="2026-11-29">29 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-29-out-of-town-2022-shop-units" class="card-link">
+    <img src="/media/e5-peradeniya-0750.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 31</span> · <time datetime="2026-11-29">29 November 2026</time></p>
+      <h3>Out of town: 2,022 shop units and 195 props</h3>
+      <p>Peradeniya Road to the Botanic Gardens, the A1 past Getambe, Katugastota Road and William Gopallawa Mawatha, 2,022 shop units in all. Plus 195 Sri Lankan props of our own, from king coconut piles to CEB poles.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 30</span><time datetime="2026-11-28">28 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-28-looking-through-the-shop-windows" class="card-link">
+    <img src="/media/e4-delight.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 30</span> · <time datetime="2026-11-28">28 November 2026</time></p>
+      <h3>Looking through the shop windows</h3>
+      <p>Real rooms behind the glass: cafes with cake counters, banks with teller counters, shops with shelves. Dalada Veediya matched to what you actually see through each front.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 29</span><time datetime="2026-11-27">27 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-27-bogambara-and-kcc" class="card-link">
+    <img src="/media/e3-bogambara-aerial.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 29</span> · <time datetime="2026-11-27">27 November 2026</time></p>
+      <h3>Bogambara and KCC</h3>
+      <p>Two more Kandy landmarks: Bogambara Stadium with its track, stands and pavilion, and the Kandy City Centre mall with its glass pyramid.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 28</span><time datetime="2026-11-26">26 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-26-five-kovils" class="card-link">
+    <img src="/media/e2-kataragama-gate.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 28</span> · <time datetime="2026-11-26">26 November 2026</time></p>
+      <h3>Five kovils</h3>
+      <p>Every Hindu kovil and devale inside the Kandy area, built the same way as the temple. The Kataragama Devalaya gate has real reference; the rest are honest guesses.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 27</span><time datetime="2026-11-25">25 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-25-the-temple-of-the-tooth-first-version" class="card-link">
+    <img src="/media/e1-temple-game-above.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 27</span> · <time datetime="2026-11-25">25 November 2026</time></p>
+      <h3>The Temple of the Tooth, first version</h3>
+      <p>A first model from the real map outlines, then a second version checked against 130 photos. The Temple of the Tooth is standing in the simulation.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 26</span><time datetime="2026-11-24">24 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-24-the-town-fills-in-675-shop-units" class="card-link">
+    <img src="/media/d4-b20-street.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 26</span> · <time datetime="2026-11-24">24 November 2026</time></p>
+      <h3>The town fills in: 675 shop units</h3>
+      <p>King Street, Trincomalee Street, Cross Street, Hill Street, Deva Veediya and Wadugodapitiya Veediya went in. The town went from 113 shop units to 675.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 25</span><time datetime="2026-11-23">23 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-23-a-better-way-to-build" class="card-link">
+    <img src="/media/d4-preview.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 25</span> · <time datetime="2026-11-23">23 November 2026</time></p>
+      <h3>A better way to build</h3>
+      <p>Survey first, then build, then check the whole town in one pass. A 20-second preview without the simulation, and the whole shop grid surveyed in about an hour.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 24</span><time datetime="2026-11-22">22 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-22-dalada-veediya-and-colombo-street" class="card-link">
+    <img src="/media/d4-b8-north.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 24</span> · <time datetime="2026-11-22">22 November 2026</time></p>
+      <h3>Dalada Veediya and Colombo Street</h3>
+      <p>From the clock tower to Queen&#39;s Hotel, then Colombo Street and Kotugodella Veediya. Boards on the wrong shops and see-through vans, both fixed.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 23</span><time datetime="2026-11-21">21 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-21-yatinuwara-veediya-top-to-bottom" class="card-link">
+    <img src="/media/d4-b5-gate.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 23</span> · <time datetime="2026-11-21">21 November 2026</time></p>
+      <h3>Yatinuwara Veediya, top to bottom</h3>
+      <p>Blocks 5, 6 and 7 finish Yatinuwara Veediya, both sides. And a sheet of grass that buried the town, but only from above.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 22</span><time datetime="2026-11-20">20 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-20-grass-not-sand" class="card-link">
+    <img src="/media/d4-grass-lime.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 22</span> · <time datetime="2026-11-20">20 November 2026</time></p>
+      <h3>Grass, not sand</h3>
+      <p>The ground was a stretched satellite picture that read as sand. Now it is grass, worn patches and red-brown earth on the banks.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 21</span><time datetime="2026-11-19">19 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-19-roads-that-sit-on-the-ground" class="card-link">
+    <img src="/media/d4-road-before.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 21</span> · <time datetime="2026-11-19">19 November 2026</time></p>
+      <h3>Roads that sit on the ground</h3>
+      <p>Roads on the hills were floating, sometimes by more than 5 m. Both directions now share one height, with retaining walls where the ground falls away.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 20</span><time datetime="2026-11-18">18 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-18-where-the-street-is-and-a-car" class="card-link">
+    <img src="/media/s-d3-h2-00.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 20</span> · <time datetime="2026-11-18">18 November 2026</time></p>
+      <h3>Where the street is, and a car</h3>
+      <p>Twenty-one shops along Yatinuwara Veediya built with real depth, an honest list of what is still wrong, and a small car to drive the streets.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 19</span><time datetime="2026-11-17">17 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-17-details-pavement-trees-and-the-road" class="card-link">
+    <img src="/media/s-d3-g1-05.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 19</span> · <time datetime="2026-11-17">17 November 2026</time></p>
+      <h3>Details, pavement, trees and the road</h3>
+      <p>Grille gates made of real bars, black and white kerb stones, trees where they really stand, and a road that no longer drops 2 m in 12.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 18</span><time datetime="2026-11-16">16 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-16-no-more-flat-boxes" class="card-link">
+    <img src="/media/s-d3-f4-00.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 18</span> · <time datetime="2026-11-16">16 November 2026</time></p>
+      <h3>No more flat boxes</h3>
+      <p>A block is not one box. Separate shops, each with its own width, height and a front with real depth, and every board redrawn by hand.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 17</span><time datetime="2026-11-15">15 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-15-matching-the-real-street" class="card-link">
+    <img src="/media/s-d3-p7-01.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 17</span> · <time datetime="2026-11-15">15 November 2026</time></p>
+      <h3>Matching the real street</h3>
+      <p>Down Sri Dalada Veediya and Yatinuwara Veediya one building at a time: floors, roof, colour, shop. Then the flat-box problem.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 16</span><time datetime="2026-11-14">14 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-14-every-street-lane-and-footpath" class="card-link">
+    <img src="/media/s-d3-p6-04.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 16</span> · <time datetime="2026-11-14">14 November 2026</time></p>
+      <h3>Every street, lane and footpath</h3>
+      <p>Every road has its own width now, and everything that is not a road is in too: driveways, footpaths, steps, temple and school paths.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 15</span><time datetime="2026-11-13">13 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-13-the-kandy-city-pass" class="card-link">
+    <img src="/media/s-k5-00.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 15</span> · <time datetime="2026-11-13">13 November 2026</time></p>
+      <h3>The Kandy city pass</h3>
+      <p>Buildings got a style, a height and a proper roof. The lake has water, its wall and a walk round it.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 14</span><time datetime="2026-11-12">12 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-12-kandy-first" class="card-link">
+    <img src="/media/s-k4-00.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 14</span> · <time datetime="2026-11-12">12 November 2026</time></p>
+      <h3>Kandy first</h3>
+      <p>Stop spreading thin. Kandy comes first, done properly: 237 named streets and 17,158 building outlines inside the Mahaweli loop.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 13</span><time datetime="2026-11-11">11 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-11-flying-over-kandy" class="card-link">
+    <img src="/media/s-c1-00.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 13</span> · <time datetime="2026-11-11">11 November 2026</time></p>
+      <h3>Flying over Kandy</h3>
+      <p>A free camera over Kandy, the town as white blocks and flat roofs. This is where Kandy first started to matter.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 12</span><time datetime="2026-11-10">10 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-10-the-looks-pass-part-3-and-a-route-test" class="card-link">
+    <img src="/media/s-k-kandy-mirror.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 12</span> · <time datetime="2026-11-10">10 November 2026</time></p>
+      <h3>The looks pass, part 3, and a route test</h3>
+      <p>The last round of the looks pass, then a route test from km 0 to km 109. The Colombo end still tips the bus over.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 11</span><time datetime="2026-11-09">9 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-09-the-looks-pass-part-2" class="card-link">
+    <img src="/media/s-h-signal-bumper.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 11</span> · <time datetime="2026-11-09">9 November 2026</time></p>
+      <h3>The looks pass, part 2</h3>
+      <p>More of the looks pass: the same spots along the road again, each from six cameras, with Kandy getting the most rounds.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 10</span><time datetime="2026-11-08">8 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-08-the-looks-pass-part-1" class="card-link">
+    <img src="/media/s-g-cut-chase.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 10</span> · <time datetime="2026-11-08">8 November 2026</time></p>
+      <h3>The looks pass, part 1</h3>
+      <p>The roadside starts to look Sri Lankan: shop fronts, signals, bus stops, concrete poles with sagging wires. Six cameras at every spot.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 9</span><time datetime="2026-11-07">7 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-07-plants-again-and-again" class="card-link">
+    <img src="/media/s-f2-kadugannawa-chase.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 9</span> · <time datetime="2026-11-07">7 November 2026</time></p>
+      <h3>Plants, again and again</h3>
+      <p>Five more rounds on the same spots until the green looked right and not every tree was the same.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 8</span><time datetime="2026-11-06">6 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-06-materials-test" class="card-link">
+    <img src="/media/s-mat92-chase.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 8</span> · <time datetime="2026-11-06">6 November 2026</time></p>
+      <h3>Materials test</h3>
+      <p>Road and roof materials, checked from high up and from inside the bus.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 7</span><time datetime="2026-11-05">5 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-05-nanite-off" class="card-link">
+    <img src="/media/s-nonanite-chase.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 7</span> · <time datetime="2026-11-05">5 November 2026</time></p>
+      <h3>Nanite off</h3>
+      <p>Windows went missing at SM5. Nanite is now off for the world tiles.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 6</span><time datetime="2026-11-04">4 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-04-plants-came-in-grey" class="card-link">
+    <img src="/media/s-f-coconut-chase.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 6</span> · <time datetime="2026-11-04">4 November 2026</time></p>
+      <h3>Plants came in grey</h3>
+      <p>Trees and bushes went in and drew grey. A missing material flag, now fixed after every import.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 5</span><time datetime="2026-11-03">3 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-03-the-road-is-in-barriers-and-rails" class="card-link">
+    <img src="/media/s-rails-chase.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 5</span> · <time datetime="2026-11-03">3 November 2026</time></p>
+      <h3>The road is in: barriers and rails</h3>
+      <p>The world tiles went into the engine: 186 road tiles and 751 terrain tiles. The bus could finally drive the real road.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 4</span><time datetime="2026-11-02">2 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-02-the-bus-in-blender" class="card-link">
+    <img src="/media/r-street.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 4</span> · <time datetime="2026-11-02">2 November 2026</time></p>
+      <h3>The bus, in Blender</h3>
+      <p>A red SLTB Lanka Ashok Leyland, rebuilt in Blender against 660 photos. The front took three goes.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 3</span><time datetime="2026-11-01">1 November 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-11-01-a-driving-model-on-a-test-track" class="card-link">
+    <img src="/media/s-tt-chase.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 3</span> · <time datetime="2026-11-01">1 November 2026</time></p>
+      <h3>A driving model on a test track</h3>
+      <p>An empty C++ project, then a bus that drives on a flat test track: Pacejka tyres, dual rear wheels, leaf springs, air brakes and a 6-speed gearbox.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 2</span><time datetime="2026-10-31">31 October 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-10-31-map-data-115-7-km-of-road" class="card-link">
+    <img src="/media/m-network.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 2</span> · <time datetime="2026-10-31">31 October 2026</time></p>
+      <h3>Map data: 115.7 km of road</h3>
+      <p>The road from OpenStreetMap and the ground from Copernicus height data. The route came out at 115.7 km.</p>
+    </div>
+  </a>
+</article></div>
+  </div><div class="tl-day">
+    <div class="tl-label"><span>Day 1</span><time datetime="2026-10-30">30 October 2026</time></div>
+    <div class="tl-posts"><article class="card">
+  <a href="/blog/2026-10-30-the-idea-kandy-1-1" class="card-link">
+    <img src="/media/m-route.webp" alt="" loading="lazy">
+    <div class="card-text">
+      <p class="meta"><span class="day">Day 1</span> · <time datetime="2026-10-30">30 October 2026</time></p>
+      <h3>The idea: Kandy, 1:1</h3>
+      <p>A driving simulation in the real Sri Lanka, built 1:1 from open map data, starting with the A1 from Kandy to Colombo.</p>
+    </div>
+  </a>
+</article></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>LankaVerse</strong> is Sri Lanka's first 1:1 simulation, made in Kandy, Sri Lanka.<br><span class="quiet">© 2026 LankaVerse Studios. All rights reserved.</span></p>
+    <p class="foot-links"><a href="/blog">Blog</a><a href="/map">Map</a><a href="/self-driving">Self-driving</a><a href="/feed.xml">RSS</a><a href="/terms">Terms</a><a href="https://discord.com/channels/1262426880955514972/1282636658822348926" rel="noopener" target="_blank">Discord</a><a href="mailto:lankaverse@meshydra.com">lankaverse@meshydra.com</a></p>
+  </div>
+</footer>
+<script type="module" src="/assets/site.js?v=9c60b23c"></script>
+</body>
+</html>
