@@ -99,6 +99,12 @@ if (!document.body.classList.contains('writing')) {
   }
 }
 
+// Home page videos: each plays while it is on screen. One the visitor pauses stays paused, and none start for people who ask for less motion.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(es => { for (const { target: v, isIntersecting: on } of es) { v.away = !on; if (on) v.play().catch(() => {}); else v.pause(); } }, { threshold: .4 });
+  for (const v of document.querySelectorAll('.videos video')) { io.observe(v); v.addEventListener('pause', () => { if (!v.away) io.unobserve(v); }); }
+}
+
 // Header over the home hero: white while the video is behind it, solid once you scroll past.
 {
   const top = document.querySelector('.top-over'), hero = document.querySelector('.home .hero');

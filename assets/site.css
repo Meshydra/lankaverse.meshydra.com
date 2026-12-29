@@ -75,6 +75,10 @@ p { margin: 0 0 1em; }
 .hero-shot img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
 .hero-shot figcaption, figcaption { font-size: .86rem; color: var(--ink-3); margin-top: 10px; }
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.videos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.videos figure { margin: 0; }
+.videos video { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+@media (max-width: 760px) { .videos { grid-template-columns: 1fr; } }
 .point { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .point p { color: var(--ink-2); margin: 0; }
 .stand { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: start; }
