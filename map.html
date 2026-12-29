@@ -21,7 +21,7 @@
 
 <link rel="alternate" type="application/rss+xml" title="LankaVerse devlog" href="/feed.xml">
 <link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=1a846fe9">
+<link rel="stylesheet" href="/assets/site.css?v=5bb7032b">
 <script src="/assets/ga.js?v=5a48d783"></script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W7XHGGLP"></script>
 </head>
 <body class="">
@@ -50,7 +50,7 @@
 <section class="wrap page-head">
   <p class="kicker">Map · Day <span data-day-one="2026-10-30">61</span></p>
   <h1>The whole Kandy map, done in green</h1>
-  <p class="lede">Everything inside the red line is where LankaVerse will let you free roam: every street and building, at 1:1. Green streets are done, yellow are still to do, red have no street photos yet. Drag to move, scroll or pinch to zoom, hover a street for its name.</p>
+  <p class="lede">Everything inside the red line is where LankaVerse will let you free roam: every street and building, at 1:1. Green streets are done, yellow are still to do, red have no street photos yet. Drag to move, scroll or pinch to zoom, point at a street or tap it for its name.</p>
   <ul class="stats stats-4">
     <li><strong>116</strong><span>streets done, of 236</span></li>
     <li><strong>98</strong><span>streets being built now</span></li>
@@ -67,9 +67,11 @@
   </ul>
 </section>
 <section class="map-wrap" aria-label="Map">
-  <div class="map-box" data-src="/assets/kandy-map.svg?v=c143ce20">
+  <div class="map-box" data-src="/assets/map-streets.json?v=50575d48">
+    <canvas role="img" aria-label="Map of the LankaVerse Kandy area: streets that are done in green"></canvas>
     <p class="map-loading">Loading the map…</p>
     <div class="map-tools"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" class="wide" data-zoom="all" aria-label="Show the whole area">All</button></div>
+    <p class="map-name" hidden></p>
   </div>
   <p class="map-note">The red line is the edge of the area you can drive, with the Mahaweli on three sides. Roads carry on past it as scenery. Inside it, the town is being matched to the real one, street by street. Last updated 17 Dec. Map data © OpenStreetMap contributors (ODbL).</p>
 </section>
@@ -96,6 +98,6 @@
   </div>
 </footer>
 <script type="module" src="/assets/site.js?v=95eae147"></script>
-<script type="module" src="/assets/map.js?v=d69c6ae2"></script>
+<script type="module" src="/assets/map.js?v=b3cab858"></script>
 </body>
 </html>
